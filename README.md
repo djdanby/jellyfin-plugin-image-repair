@@ -13,6 +13,8 @@
 
 Image Repair scans all actors and crew members for missing or broken images – the grey tiles in "Cast & Crew" – and re-downloads them from your metadata providers. It can also restore the cast of movies and series that lost it.
 
+<p align="center"><img src="docs/preview-missing-images.png" alt="Grey tiles in Cast &amp; Crew marked as missing images"></p>
+
 ## Features
 
 - **Live status page** (Dashboard → Plugins → Image Repair): images checked, movies & series checked, broken images, people without image, titles with broken cast images, titles without cast, fixed images – with progress bar and auto refresh.
@@ -20,7 +22,7 @@ Image Repair scans all actors and crew members for missing or broken images – 
 - **One-click backup:** creates a backup of the Jellyfin database (optionally with images & metadata) using Jellyfin's own backup service – recommended before the first repair. Lists existing backups; restore via Dashboard → Backups.
 - **Storage locations:** shows where Jellyfin stores cast & crew images and its other data, for Windows and Docker.
 - **Scheduled tasks:** *Repair cast & crew images* (daily 04:00) and *Restore missing cast & images* (manual).
-- **Multilingual:** English, German, French, Spanish, Italian, Dutch, Polish and Portuguese. The settings page follows the language selected in Jellyfin, the scheduled tasks follow the server language; anything else falls back to English.
+- **Multilingual:** English, German, French, Spanish, Italian, Dutch, Polish and Portuguese. The settings page follows the server language by default and has a language selector at the top to pick another one; the scheduled tasks follow the server language; anything else falls back to English.
 - Works on any Jellyfin 12.4 server – all paths come from Jellyfin itself, nothing is hard-coded.
 
 ## What it detects
