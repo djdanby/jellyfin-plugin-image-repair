@@ -9,7 +9,7 @@ Image Repair scans all actors and crew members for missing or broken images – 
 ## Features
 
 - **Live status page** (Dashboard → Plugins → Image Repair): images checked, movies & series checked, broken images, people without image, titles with broken cast images, titles without cast, fixed images – with progress bar and auto refresh.
-- **Buttons:** *Start scan* (read-only), *Scan & repair all*, *Restore missing cast & images*, *Stop*, and repair of a single title.
+- **Buttons:** *Start scan* (read-only), *Scan & repair all*, *Restore missing cast & images*, *Stop*, and repair of a single title – just start typing its name and pick it from the suggestions (poster, year, movie/series).
 - **Storage locations:** shows where Jellyfin stores cast & crew images and its other data, for Windows and Docker.
 - **Scheduled tasks:** *Repair cast & crew images* (daily 04:00) and *Restore missing cast & images* (manual).
 - **Multilingual:** English, German, French, Spanish, Italian, Dutch, Polish and Portuguese. The settings page follows the language selected in Jellyfin, the scheduled tasks follow the server language; anything else falls back to English.

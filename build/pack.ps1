@@ -1,5 +1,5 @@
 # Builds the plugin and creates dist\Image Repair_<version>\ + a zip, ready to copy into Jellyfin's plugins folder.
-param([string]$Version = '1.3.0.0', [string]$TargetAbi = '12.4.0.0')
+param([string]$Version = '1.4.0.0', [string]$TargetAbi = '12.4.0.0')
 
 $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
@@ -18,7 +18,7 @@ Copy-Item (Join-Path $root 'logo.png') $folder
 
 $meta = [ordered]@{
     category    = 'Metadata'
-    changelog   = '1.3: Multilingual - settings page and scheduled tasks in English, German, French, Spanish, Italian, Dutch, Polish and Portuguese (follows the Jellyfin language). 1.2: "Restore missing cast & images" re-fetches the cast of movies and series that lost it; scan shows titles without cast. 1.1: Settings page shows the storage locations (cast & crew image folder, metadata, data, plugins) for Windows and Docker. 1.0: Scan & repair of missing or broken cast and crew images, live status page, scheduled task.'
+    changelog   = '1.4: "Repair a single title" now searches your library while typing (poster, year, movie/series) - no item ID needed. 1.3: Multilingual - settings page and scheduled tasks in English, German, French, Spanish, Italian, Dutch, Polish and Portuguese (follows the Jellyfin language). 1.2: "Restore missing cast & images" re-fetches the cast of movies and series that lost it; scan shows titles without cast. 1.1: Settings page shows the storage locations (cast & crew image folder, metadata, data, plugins) for Windows and Docker. 1.0: Scan & repair of missing or broken cast and crew images, live status page, scheduled task.'
     description = 'Image Repair scans all actors and crew members for missing or broken images - the grey tiles in "Cast & Crew" - and re-downloads them from your metadata providers. Includes a live status page with scan progress, found and fixed images, a nightly scheduled task and a one-click repair for single titles. Available in English, German, French, Spanish, Italian, Dutch, Polish and Portuguese.'
     guid        = '6f1d2c7a-3b8e-4f5a-9c21-7e4b0d9a1f63'
     name        = 'Image Repair'
