@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Image Repair</title>
+</head>
+<body>
+<div id="ImageRepairConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+    <style>
+        #ImageRepairConfigPage .ir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .75em; margin: 1em 0; }
+        #ImageRepairConfigPage .ir-card { background: rgba(255,255,255,.05); border-radius: 8px; padding: .8em 1em; }
+        #ImageRepairConfigPage .ir-card .v { font-size: 1.7em; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+        #ImageRepairConfigPage .ir-card .l { font-size: .85em; opacity: .7; }
+        #ImageRepairConfigPage .ir-red .v { color: #e57373; }
+        #ImageRepairConfigPage .ir-blue .v { color: #64b5f6; }
+        #ImageRepairConfigPage .ir-green .v { color: #81c784; }
+        #ImageRepairConfigPage .ir-bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,.1); overflow: hidden; margin: .5em 0; }
+        #ImageRepairConfigPage .ir-bar > div { height: 100%; width: 0; background: #00a4dc; transition: width .6s ease; }
+        #ImageRepairConfigPage .ir-state { display: inline-block; padding: .15em .6em; border-radius: 1em; font-size: .85em; font-weight: 600; background: rgba(255,255,255,.1); }
+        #ImageRepairConfigPage .ir-state.run { background: #00a4dc; color: #fff; animation: irPulse 1.4s ease-in-out infinite; }
+        #ImageRepairConfigPage .ir-state.ok { background: #2e7d32; color: #fff; }
+        #ImageRepairConfigPage .ir-state.bad { background: #c62828; color: #fff; }
+        #ImageRepairConfigPage .ir-buttons { display: flex; gap: .5em; flex-wrap: wrap; }
+        #ImageRepairConfigPage .ir-list td { padding: 2px 10px 2px 0; }
+        #ImageRepairConfigPage .ir-path { display: flex; align-items: center; gap: .75em; padding: .55em .8em; border-radius: 6px; background: rgba(255,255,255,.04); margin-bottom: .4em; flex-wrap: wrap; }
+        #ImageRepairConfigPage .ir-path.main { background: rgba(0,164,220,.14); border-left: 3px solid #00a4dc; }
+        #ImageRepairConfigPage .ir-path .lbl { min-width: 13em; font-size: .9em; opacity: .8; }
+        #ImageRepairConfigPage .ir-path code { flex: 1; min-width: 0; word-break: break-all; font-size: .92em; user-select: all; }
+        #ImageRepairConfigPage .ir-path .miss { color: #e57373; font-size: .8em; }
+        #ImageRepairConfigPage .ir-path .hint { flex-basis: 100%; font-size: .8em; opacity: .6; }
+        #ImageRepairConfigPage .ir-copy { background: rgba(255,255,255,.1); color: inherit; border: 0; border-radius: 4px; padding: .3em .7em; cursor: pointer; font-size: .85em; }
+        #ImageRepairConfigPage .ir-copy:hover { background: rgba(255,255,255,.2); }
+        @keyframes irPulse { 50% { opacity: .55; } }
+    </style>
+    <div data-role="content">
+        <div class="content-primary">
+            <h2 class="sectionTitle">Image Repair</h2>
+            <p>Finds actors and crew members whose images are missing or broken (grey tiles in "Cast &amp; Crew") and re-downloads them from your metadata providers.</p>
+
+            <div class="verticalSection">
+                <div style="display:flex;align-items:center;gap:.75em;flex-wrap:wrap;">
+                    <h3 class="sectionTitle" style="margin:0;">Status</h3>
+                    <span id="irState" class="ir-state">Idle</span>
+                    <span id="irTime" style="opacity:.7;font-size:.9em;"></span>
+                </div>
+                <div class="ir-bar"><div id="irBar"></div></div>
+                <div id="irMessage" style="font-size:.9em;opacity:.85;min-height:1.3em;"></div>
+
+                <div class="ir-grid">
+                    <div class="ir-card"><div class="v" id="vPeople">0</div><div class="l">Images checked</div></div>
+                    <div class="ir-card"><div class="v" id="vTitles">0</div><div class="l">Movies &amp; series checked</div></div>
+                    <div class="ir-card ir-red"><div class="v" id="vBroken">0</div><div class="l">Broken images (grey)</div></div>
+                    <div class="ir-card ir-blue"><div class="v" id="vNoImage">0</div><div class="l">Without image (blue)</div></div>
+                    <div class="ir-card ir-red"><div class="v" id="vTitlesBroken">0</div><div class="l">Titles with broken images</div></div>
+                    <div class="ir-card ir-red"><div class="v" id="vNoCast">0</div><div class="l">Titles without any cast</div></div>
+                    <div class="ir-card ir-green"><div class="v" id="vCast">–</div><div class="l">Cast restored (titles)</div></div>
+                    <div class="ir-card"><div class="v" id="vRepair">0 / 0</div><div class="l">Repaired in this run</div></div>
+                    <div class="ir-card ir-green"><div class="v" id="vFixed">0</div><div class="l">Fixed in this run</div></div>
+                    <div class="ir-card ir-green"><div class="v" id="vAllFixed">0</div><div class="l">Fixed all-time</div></div>
+                </div>
+                <div id="irDetails" style="font-size:.85em;opacity:.7;margin-bottom:1em;"></div>
+
+                <div class="ir-buttons">
+                    <button is="emby-button" type="button" id="irScan" class="raised"><span>Start scan</span></button>
+                    <button is="emby-button" type="button" id="irRepairAll" class="raised button-submit"><span>Scan &amp; repair all</span></button>
+                    <button is="emby-button" type="button" id="irRestoreCast" class="raised"><span>Restore missing cast &amp; images</span></button>
+                    <button is="emby-button" type="button" id="irCancel" class="raised" style="display:none;"><span>Stop</span></button>
+                </div>
+            </div>
+
+            <div class="verticalSection">
+                <div style="display:flex;align-items:center;gap:.75em;flex-wrap:wrap;">
+                    <h3 class="sectionTitle" style="margin:0;">Storage locations</h3>
+                    <span id="irEnv" class="ir-state"></span>
+                </div>
+                <div id="irEnvHint" style="font-size:.85em;opacity:.75;margin:.5em 0;"></div>
+                <div id="irPaths" class="ir-paths">Loading…</div>
+            </div>
+
+            <div class="verticalSection">
+                <h3 class="sectionTitle">Open issues <span id="irIssueCount" style="opacity:.6;font-size:.8em;"></span></h3>
+                <div id="irList" class="ir-list" style="max-height:22em;overflow:auto;font-size:90%;">Run a scan to see affected people.</div>
+            </div>
+
+            <div class="verticalSection">
+                <h3 class="sectionTitle">Repair a single title</h3>
+                <div class="inputContainer">
+                    <input is="emby-input" type="text" id="irItemId" label="Item ID or URL of the movie / series page" />
+                </div>
+                <button is="emby-button" type="button" id="irRepairItem" class="raised"><span>Repair cast of this title</span></button>
+            </div>
+
+            <form id="ImageRepairConfigForm">
+                <h3 class="sectionTitle">Settings</h3>
+                <div class="checkboxContainer">
+                    <label class="emby-checkbox-label">
+                        <input id="IncludePeopleWithoutImage" type="checkbox" is="emby-checkbox" />
+                        <span>Also try people without any image (blue tiles)</span>
+                    </label>
+                </div>
+                <div class="inputContainer">
+                    <input is="emby-input" type="number" id="RetryWithoutImageAfterDays" min="0" label="Retry people without image after (days)" />
+                </div>
+                <div class="inputContainer">
+                    <input is="emby-input" type="number" id="MaxPeoplePerRun" min="0" label="Max. people repaired per run (0 = unlimited)" />
+                </div>
+                <div class="inputContainer">
+                    <input is="emby-input" type="number" id="DelayBetweenPeopleMs" min="0" label="Delay between downloads (ms)" />
+                </div>
+                <div class="inputContainer">
+                    <input is="emby-input" type="number" id="MinValidFileSizeBytes" min="0" label="Files smaller than this count as broken (bytes)" />
+                </div>
+                <button is="emby-button" type="submit" class="raised button-submit block"><span>Save</span></button>
+            </form>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        (function () {
+            var pluginId = '6f1d2c7a-3b8e-4f5a-9c21-7e4b0d9a1f63';
+            var page = document.querySelector('#ImageRepairConfigPage');
+            var fields = ['RetryWithoutImageAfterDays', 'MaxPeoplePerRun', 'DelayBetweenPeopleMs', 'MinValidFileSizeBytes'];
+            var labels = {
+                FileMissing: 'File missing on disk',
+                FileCorrupt: 'File broken / empty',
+                RemoteNotDownloaded: 'Never downloaded',
+                NoImage: 'No image at all'
+            };
+            var stateText = { Idle: 'Idle', RestoringCast: 'Restoring cast…', Scanning: 'Scanning…', Repairing: 'Repairing…', Finished: 'Finished', Cancelled: 'Cancelled', Failed: 'Failed' };
+            var timer = null;
+            var lastRunning = false;
+
+            function $(id) { return page.querySelector('#' + id); }
+            function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+            function n(v) { return (v || 0).toLocaleString(); }
+            function fmtTime(s) { return s ? new Date(s).toLocaleString() : ''; }
+
+            function render(s) {
+                var c = s.Current || {};
+                var running = c.State === 'Scanning' || c.State === 'Repairing' || c.State === 'RestoringCast';
+
+                var st = $('irState');
+                st.textContent = stateText[c.State] || c.State;
+                st.className = 'ir-state' + (running ? ' run' : c.State === 'Finished' ? ' ok' : (c.State === 'Failed' || c.State === 'Cancelled') ? ' bad' : '');
+                $('irBar').style.width = (c.ProgressPercent || 0) + '%';
+                $('irMessage').textContent = (c.Message || '') + (running && c.CurrentItem ? ' — ' + c.CurrentItem : '') + (running ? ' (' + (c.ProgressPercent || 0) + ' %)' : '');
+                $('irTime').textContent = running ? 'started ' + fmtTime(c.StartedUtc) : (c.FinishedUtc ? 'last run ' + fmtTime(c.FinishedUtc) : '');
+
+                $('vPeople').textContent = n(c.PeopleScanned) + (running && c.PeopleTotal && c.PeopleScanned < c.PeopleTotal ? ' / ' + n(c.PeopleTotal) : '');
+                $('vTitles').textContent = n(c.TitlesScanned) + (running && c.TitlesTotal && c.TitlesScanned < c.TitlesTotal ? ' / ' + n(c.TitlesTotal) : '');
+                $('vBroken').textContent = n(c.BrokenImages);
+                $('vNoImage').textContent = n(c.NoImage);
+                $('vTitlesBroken').textContent = n(c.TitlesWithBrokenImages);
+                $('vNoCast').textContent = n(c.TitlesWithoutCast);
+                $('vCast').textContent = c.CastRestoreMode
+                    ? (c.State === 'RestoringCast' ? n(c.CastRestoreDone) + ' / ' + n(c.CastRestoreTotal) : n(c.CastRestored) + ' / ' + n(c.CastRestoreTotal))
+                    : '–';
+                $('vRepair').textContent = c.RepairMode ? n(c.RepairDone) + ' / ' + n(c.RepairTotal) : '–';
+                $('vFixed').textContent = n(c.Fixed);
+                $('vAllFixed').textContent = n(s.AllTimeFixed);
+
+                $('irDetails').innerHTML =
+                    'Scope: ' + esc(c.Scope || '–') +
+                    (c.CastRestoreMode ? ' · Cast not available at provider: ' + n(c.CastNotFound) : '') +
+                    ' · File missing: ' + n(c.FileMissing) + ' · Broken file: ' + n(c.FileCorrupt) + ' · Never downloaded: ' + n(c.RemoteNotDownloaded) +
+                    ' · Titles with people without image: ' + n(c.TitlesWithMissingImages) +
+                    (c.RepairMode ? ' · Still without image: ' + n(c.StillBroken) + ' · Errors: ' + n(c.Errors) + (c.SkippedByRetryDelay ? ' · Skipped (retry later): ' + n(c.SkippedByRetryDelay) : '') : '') +
+                    ' · Runs all-time: ' + n(s.AllTimeRuns);
+
+                ['irScan', 'irRepairAll', 'irRestoreCast', 'irRepairItem'].forEach(function (id) { $(id).disabled = running; });
+                $('irCancel').style.display = running ? '' : 'none';
+
+                var issues = s.OpenIssues || [];
+                $('irIssueCount').textContent = s.OpenIssuesTotal ? '(' + n(s.OpenIssuesTotal) + (s.OpenIssuesTotal > issues.length ? ', showing ' + issues.length : '') + ')' : '';
+                if (issues.length) {
+                    $('irList').innerHTML = '<table style="width:100%;border-collapse:collapse;">' + issues.map(function (i) {
+                        var color = i.Problem === 'NoImage' ? '#64b5f6' : '#e57373';
+                        return '<tr><td>' + esc(i.Name) + '</td><td style="color:' + color + '">' + esc(labels[i.Problem] || i.Problem) + '</td></tr>';
+                    }).join('') + '</table>';
+                } else if (c.State === 'Finished') {
+                    $('irList').textContent = 'No open issues.';
+                }
+
+                if (running !== lastRunning) {
+                    lastRunning = running;
+                    schedule();
+                }
+            }
+
+            function poll() {
+                return ApiClient.getJSON(ApiClient.getUrl('ImageRepair/Status')).then(render, function () {
+                    $('irMessage').textContent = 'Could not load status.';
+                });
+            }
+
+            function schedule() {
+                if (timer) { clearInterval(timer); }
+                timer = setInterval(poll, lastRunning ? 1500 : 10000);
+            }
+
+            function post(url, okMsg) {
+                return ApiClient.ajax({ type: 'POST', url: ApiClient.getUrl(url) }).then(function () {
+                    if (okMsg) { $('irMessage').textContent = okMsg; }
+                    setTimeout(poll, 400);
+                }, function () {
+                    Dashboard.alert('Image Repair is already running.');
+                });
+            }
+
+            function loadConfig() {
+                ApiClient.getPluginConfiguration(pluginId).then(function (c) {
+                    $('IncludePeopleWithoutImage').checked = c.IncludePeopleWithoutImage;
+                    fields.forEach(function (f) { $(f).value = c[f]; });
+                });
+            }
+
+            function copyText(text, btn) {
+                function done() { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1200); }
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).then(done);
+                    return;
+                }
+                var ta = document.createElement('textarea');
+                ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
+                document.body.removeChild(ta);
+            }
+
+            function loadPaths() {
+                ApiClient.getJSON(ApiClient.getUrl('ImageRepair/Paths')).then(function (r) {
+                    $('irEnv').textContent = r.Environment;
+                    $('irEnvHint').textContent = r.EnvironmentHint || '';
+                    $('irPaths').innerHTML = r.Paths.map(function (p, i) {
+                        return '<div class="ir-path' + (i === 0 ? ' main' : '') + '">' +
+                            '<span class="lbl">' + esc(p.Label) + '</span>' +
+                            '<code>' + esc(p.Path) + '</code>' +
+                            (p.Exists ? '' : '<span class="miss">not found</span>') +
+                            '<button type="button" class="ir-copy" data-path="' + esc(p.Path) + '">Copy</button>' +
+                            (p.Hint ? '<span class="hint">' + esc(p.Hint) + '</span>' : '') +
+                            '</div>';
+                    }).join('');
+                    Array.prototype.forEach.call($('irPaths').querySelectorAll('.ir-copy'), function (b) {
+                        b.addEventListener('click', function () { copyText(b.getAttribute('data-path'), b); });
+                    });
+                }, function () {
+                    $('irPaths').textContent = 'Could not load storage locations.';
+                });
+            }
+
+            page.addEventListener('pageshow', function () {
+                loadConfig();
+                loadPaths();
+                poll();
+                schedule();
+            });
+            page.addEventListener('pagehide', function () {
+                if (timer) { clearInterval(timer); timer = null; }
+            });
+
+            $('irScan').addEventListener('click', function () { post('ImageRepair/Scan', 'Scan started…'); });
+            $('irRepairAll').addEventListener('click', function () { post('ImageRepair/RepairAll', 'Repair started…'); });
+            $('irRestoreCast').addEventListener('click', function () {
+                if (confirm('Re-download the cast for all movies and series that have none, then repair all cast images?\n\nExisting metadata and posters are kept. This can take a while for large libraries.')) {
+                    post('ImageRepair/RestoreCast', 'Cast restore started…');
+                }
+            });
+            $('irCancel').addEventListener('click', function () { post('ImageRepair/Cancel', 'Stopping…'); });
+            $('irRepairItem').addEventListener('click', function () {
+                var m = $('irItemId').value.match(/[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}/);
+                if (!m) { Dashboard.alert('Please enter a valid item ID.'); return; }
+                post('ImageRepair/Item/' + m[0].replace(/-/g, ''), 'Repairing title…');
+            });
+
+            $('ImageRepairConfigForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(pluginId).then(function (c) {
+                    c.IncludePeopleWithoutImage = $('IncludePeopleWithoutImage').checked;
+                    fields.forEach(function (f) { c[f] = parseInt($(f).value, 10) || 0; });
+                    ApiClient.updatePluginConfiguration(pluginId, c).then(Dashboard.processPluginConfigurationUpdateResult);
+                });
+                return false;
+            });
+        })();
+    </script>
+</div>
+</body>
+</html>
