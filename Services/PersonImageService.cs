@@ -65,7 +65,10 @@ public sealed class PersonImageService
                 AllTimeFixed = _stats.TotalFixed,
                 LastFinishedUtc = _stats.LastRun?.FinishedUtc,
                 OpenIssues = _openIssues.Take(MaxIssuesKept).ToList(),
-                OpenIssuesTotal = _openIssuesTotal
+                OpenIssuesTotal = _openIssuesTotal,
+                LastFixed = _stats.LastFixed.OrderBy(p => p.Name, StringComparer.OrdinalIgnoreCase).Take(MaxIssuesKept).ToList(),
+                LastFixedTotal = _stats.LastFixed.Count,
+                LastFixedUtc = _stats.LastFixedUtc
             };
         }
     }
@@ -501,6 +504,7 @@ public sealed class PersonImageService
                         status.Fixed++;
                         fixedIds.Add(person.Id);
                         retryState.Remove(person.Id);
+                        RecordFixed(new FixedPerson(person.Id, person.Name ?? issue.Name, issue.Problem), status.StartedUtc ?? DateTime.UtcNow);
                     }
                     else
                     {
@@ -545,6 +549,24 @@ public sealed class PersonImageService
         _logger.LogInformation(
             "Image Repair finished: {Total} attempted, {Fixed} fixed, {Still} still without image, {Errors} errors.",
             status.RepairTotal, status.Fixed, status.StillBroken, status.Errors);
+    }
+
+    /// <summary>
+    /// Adds a repaired person to the "repaired in the last run" list. The first repair of a new run
+    /// replaces the previous run's list, so the list always shows the latest run (live while it runs).
+    /// </summary>
+    private void RecordFixed(FixedPerson person, DateTime runStartedUtc)
+    {
+        lock (_sync)
+        {
+            if (_stats.LastFixedUtc != runStartedUtc)
+            {
+                _stats.LastFixed = [];
+                _stats.LastFixedUtc = runStartedUtc;
+            }
+
+            _stats.LastFixed.Add(person);
+        }
     }
 
     /// <summary>Updates the open-issues list so the page shows "searched, nothing found, next try on ...".</summary>
@@ -747,6 +769,11 @@ public sealed class PersonImageService
         public int TotalFixed { get; set; }
 
         public RunStatus? LastRun { get; set; }
+
+        /// <summary>People repaired in the most recent run that repaired anything (replaced by the next such run).</summary>
+        public List<FixedPerson> LastFixed { get; set; } = [];
+
+        public DateTime? LastFixedUtc { get; set; }
 
         public static PersistedStats Load() => ReadJson<PersistedStats>(DataFile("stats.json")) ?? new PersistedStats();
 

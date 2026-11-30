@@ -32,6 +32,9 @@ public enum RunState
 
 /// <param name="LastSearchedUtc">For <see cref="PersonImageProblem.NoImage"/>: when the online databases were last searched without result (null = not searched yet).</param>
 /// <param name="NextSearchUtc">When the next automatic search for this person is due.</param>
+/// <summary>A person whose image was repaired; <paramref name="Before"/> is the problem it had.</summary>
+public sealed record FixedPerson(Guid PersonId, string Name, PersonImageProblem Before);
+
 public sealed record PersonImageIssue(
     Guid PersonId,
     string Name,
@@ -138,4 +141,12 @@ public sealed class StatusResponse
     public List<PersonImageIssue> OpenIssues { get; set; } = [];
 
     public int OpenIssuesTotal { get; set; }
+
+    /// <summary>People repaired in the most recent run that repaired anything.</summary>
+    public List<FixedPerson> LastFixed { get; set; } = [];
+
+    public int LastFixedTotal { get; set; }
+
+    /// <summary>Start of the run the <see cref="LastFixed"/> list belongs to.</summary>
+    public DateTime? LastFixedUtc { get; set; }
 }
