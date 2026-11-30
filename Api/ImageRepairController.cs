@@ -2,6 +2,7 @@ using Jellyfin.Plugin.ImageRepair.ScheduledTasks;
 using Jellyfin.Plugin.ImageRepair.Services;
 using Jellyfin.Server.Implementations.SystemBackupService;
 using MediaBrowser.Controller;
+using MediaBrowser.Controller.Configuration;
 using MediaBrowser.Controller.SystemBackupService;
 using MediaBrowser.Model.Tasks;
 using Microsoft.Extensions.DependencyInjection;
@@ -28,16 +29,28 @@ public class ImageRepairController : ControllerBase
     private readonly IServerApplicationPaths _appPaths;
     private readonly ILogger<ImageRepairController> _logger;
 
+    private readonly IServerConfigurationManager _serverConfig;
+
     public ImageRepairController(
         PersonImageService service,
         ITaskManager taskManager,
         IServerApplicationPaths appPaths,
+        IServerConfigurationManager serverConfig,
         ILogger<ImageRepairController> logger)
     {
         _service = service;
         _taskManager = taskManager;
         _appPaths = appPaths;
+        _serverConfig = serverConfig;
         _logger = logger;
+    }
+
+    /// <summary>Display language of the server (Dashboard -> General -> Preferred display language).</summary>
+    [HttpGet("ServerLanguage")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public ActionResult<object> ServerLanguage()
+    {
+        return new { Language = _serverConfig.Configuration.UICulture ?? "en" };
     }
 
     /// <summary>Lists Jellyfin system backups, newest first.</summary>

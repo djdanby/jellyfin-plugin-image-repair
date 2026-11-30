@@ -28,4 +28,9 @@ public class PluginConfiguration : BasePluginConfiguration
     /// Image files smaller than this (bytes) are treated as broken.
     /// </summary>
     public int MinValidFileSizeBytes { get; set; } = 1024;
+
+    /// <summary>
+    /// Language of the settings page: empty = automatic (server language), otherwise "en", "de", "fr", ...
+    /// </summary>
+    public string UiLanguage { get; set; } = string.Empty;
 }

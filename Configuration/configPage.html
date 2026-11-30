@@ -56,12 +56,20 @@
         #ImageRepairConfigPage .ir-sug.empty { cursor: default; opacity: .7; }
         #ImageRepairConfigPage .ir-selected { display: flex; align-items: center; gap: .75em; padding: .5em .8em; margin: 0 0 1em; border-radius: 6px; background: rgba(129,199,132,.12); border-left: 3px solid #81c784; }
         #ImageRepairConfigPage .ir-selected .x { margin-left: auto; background: none; border: 0; color: inherit; font-size: 1.3em; cursor: pointer; opacity: .7; }
+        #ImageRepairConfigPage .ir-lang { display: flex; align-items: center; gap: .6em; flex-wrap: wrap; margin: 0 0 1.5em; }
+        #ImageRepairConfigPage .ir-lang label { opacity: .85; }
+        #ImageRepairConfigPage .ir-lang select { font: inherit; color: inherit; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 4px; padding: .35em .6em; max-width: 100%; }
+        #ImageRepairConfigPage .ir-lang select option { color: #000; }
         @keyframes irPulse { 50% { opacity: .55; } }
     </style>
     <div data-role="content">
         <div class="content-primary">
             <h2 class="sectionTitle">Image Repair</h2>
             <p data-i18n="intro"></p>
+            <div class="ir-lang">
+                <label for="irLang">🌐 <span data-i18n="langLabel"></span></label>
+                <select id="irLang"></select>
+            </div>
 
             <div class="verticalSection">
                 <div style="display:flex;align-items:center;gap:.75em;flex-wrap:wrap;">
@@ -175,8 +183,9 @@
             var fields = ['RetryWithoutImageAfterDays', 'MaxPeoplePerRun', 'DelayBetweenPeopleMs', 'MinValidFileSizeBytes'];
 
             /* ---------------------------------------------------------------
-             * Translations. The page uses the language selected in Jellyfin
-             * (user settings -> Display -> Language), falls back to English.
+             * Translations. The page uses the language chosen in the selector
+             * at the top; "automatic" uses the server display language, then
+             * the Jellyfin / browser language, falls back to English.
              * {0} / {1} are placeholders.
              * --------------------------------------------------------------- */
             var I18N = {
@@ -207,7 +216,7 @@
                     msgDoneRepair: 'Done: {0} of {1} images repaired.', msgDoneScan: 'Scan done: {0} broken, {1} without image.', msgCastRestored: 'Cast restored for {0} of {1} titles.',
                     msgCancelled: 'Cancelled.', msgInterrupted: 'Interrupted by server restart.', msgError: 'Error: {0}',
                     msgScanStarted: 'Scan started…', msgRepairStarted: 'Repair started…', msgCastStarted: 'Cast restore started…', msgStopping: 'Stopping…', msgRepairingTitle: 'Repairing title…',
-                    alreadyRunning: 'Image Repair is already running.', statusFailed: 'Could not load status.'
+                    alreadyRunning: 'Image Repair is already running.', statusFailed: 'Could not load status.', langLabel: 'Language of this page', langAuto: 'Automatic – server language ({0})'
                 },
                 de: {
                     intro: 'Findet Schauspieler und Mitwirkende, deren Bilder fehlen oder defekt sind (graue Kacheln unter „Besetzung & Mitwirkende“), und lädt sie von deinen Metadaten-Anbietern neu herunter.',
@@ -236,7 +245,7 @@
                     msgDoneRepair: 'Fertig: {0} von {1} Bildern repariert.', msgDoneScan: 'Scan fertig: {0} defekt, {1} ohne Bild.', msgCastRestored: 'Besetzung für {0} von {1} Titeln wiederhergestellt.',
                     msgCancelled: 'Abgebrochen.', msgInterrupted: 'Durch Neustart des Servers unterbrochen.', msgError: 'Fehler: {0}',
                     msgScanStarted: 'Scan gestartet…', msgRepairStarted: 'Reparatur gestartet…', msgCastStarted: 'Wiederherstellung der Besetzung gestartet…', msgStopping: 'Wird gestoppt…', msgRepairingTitle: 'Repariere Titel…',
-                    alreadyRunning: 'Image Repair läuft bereits.', statusFailed: 'Status konnte nicht geladen werden.'
+                    alreadyRunning: 'Image Repair läuft bereits.', statusFailed: 'Status konnte nicht geladen werden.', langLabel: 'Sprache dieser Seite', langAuto: 'Automatisch – Server-Sprache ({0})'
                 },
                 fr: {
                     intro: 'Trouve les acteurs et membres de l’équipe dont les images sont manquantes ou endommagées (vignettes grises dans « Distribution et équipe ») et les télécharge à nouveau depuis vos fournisseurs de métadonnées.',
@@ -265,7 +274,7 @@
                     msgDoneRepair: 'Terminé : {0} images sur {1} réparées.', msgDoneScan: 'Analyse terminée : {0} endommagées, {1} sans image.', msgCastRestored: 'Distribution restaurée pour {0} titres sur {1}.',
                     msgCancelled: 'Annulé.', msgInterrupted: 'Interrompu par le redémarrage du serveur.', msgError: 'Erreur : {0}',
                     msgScanStarted: 'Analyse démarrée…', msgRepairStarted: 'Réparation démarrée…', msgCastStarted: 'Restauration de la distribution démarrée…', msgStopping: 'Arrêt en cours…', msgRepairingTitle: 'Réparation du titre…',
-                    alreadyRunning: 'Image Repair est déjà en cours.', statusFailed: 'Impossible de charger l’état.'
+                    alreadyRunning: 'Image Repair est déjà en cours.', statusFailed: 'Impossible de charger l’état.', langLabel: 'Langue de cette page', langAuto: 'Automatique – langue du serveur ({0})'
                 },
                 es: {
                     intro: 'Busca actores y miembros del equipo cuyas imágenes faltan o están dañadas (mosaicos grises en «Reparto y equipo») y las vuelve a descargar de tus proveedores de metadatos.',
@@ -294,7 +303,7 @@
                     msgDoneRepair: 'Terminado: {0} de {1} imágenes reparadas.', msgDoneScan: 'Análisis terminado: {0} dañadas, {1} sin imagen.', msgCastRestored: 'Reparto restaurado en {0} de {1} títulos.',
                     msgCancelled: 'Cancelado.', msgInterrupted: 'Interrumpido por el reinicio del servidor.', msgError: 'Error: {0}',
                     msgScanStarted: 'Análisis iniciado…', msgRepairStarted: 'Reparación iniciada…', msgCastStarted: 'Restauración del reparto iniciada…', msgStopping: 'Deteniendo…', msgRepairingTitle: 'Reparando título…',
-                    alreadyRunning: 'Image Repair ya se está ejecutando.', statusFailed: 'No se pudo cargar el estado.'
+                    alreadyRunning: 'Image Repair ya se está ejecutando.', statusFailed: 'No se pudo cargar el estado.', langLabel: 'Idioma de esta página', langAuto: 'Automático – idioma del servidor ({0})'
                 },
                 it: {
                     intro: 'Trova attori e membri della troupe le cui immagini mancano o sono danneggiate (riquadri grigi in «Cast e troupe») e le scarica di nuovo dai tuoi fornitori di metadati.',
@@ -323,7 +332,7 @@
                     msgDoneRepair: 'Completato: {0} di {1} immagini riparate.', msgDoneScan: 'Scansione completata: {0} danneggiate, {1} senza immagine.', msgCastRestored: 'Cast ripristinato per {0} di {1} titoli.',
                     msgCancelled: 'Annullato.', msgInterrupted: 'Interrotto dal riavvio del server.', msgError: 'Errore: {0}',
                     msgScanStarted: 'Scansione avviata…', msgRepairStarted: 'Riparazione avviata…', msgCastStarted: 'Ripristino del cast avviato…', msgStopping: 'Arresto in corso…', msgRepairingTitle: 'Riparazione del titolo…',
-                    alreadyRunning: 'Image Repair è già in esecuzione.', statusFailed: 'Impossibile caricare lo stato.'
+                    alreadyRunning: 'Image Repair è già in esecuzione.', statusFailed: 'Impossibile caricare lo stato.', langLabel: 'Lingua di questa pagina', langAuto: 'Automatica – lingua del server ({0})'
                 },
                 nl: {
                     intro: 'Zoekt acteurs en crewleden waarvan de afbeeldingen ontbreken of beschadigd zijn (grijze tegels bij „Cast & crew”) en downloadt ze opnieuw van je metadataleveranciers.',
@@ -352,7 +361,7 @@
                     msgDoneRepair: 'Klaar: {0} van {1} afbeeldingen hersteld.', msgDoneScan: 'Scan klaar: {0} beschadigd, {1} zonder afbeelding.', msgCastRestored: 'Cast hersteld voor {0} van {1} titels.',
                     msgCancelled: 'Geannuleerd.', msgInterrupted: 'Onderbroken door herstart van de server.', msgError: 'Fout: {0}',
                     msgScanStarted: 'Scan gestart…', msgRepairStarted: 'Herstel gestart…', msgCastStarted: 'Castherstel gestart…', msgStopping: 'Bezig met stoppen…', msgRepairingTitle: 'Titel herstellen…',
-                    alreadyRunning: 'Image Repair is al actief.', statusFailed: 'Status kon niet worden geladen.'
+                    alreadyRunning: 'Image Repair is al actief.', statusFailed: 'Status kon niet worden geladen.', langLabel: 'Taal van deze pagina', langAuto: 'Automatisch – servertaal ({0})'
                 },
                 pl: {
                     intro: 'Wyszukuje aktorów i członków ekipy, których zdjęć brakuje lub są uszkodzone (szare kafelki w „Obsada i ekipa”), i pobiera je ponownie od dostawców metadanych.',
@@ -381,7 +390,7 @@
                     msgDoneRepair: 'Gotowe: naprawiono {0} z {1} zdjęć.', msgDoneScan: 'Skanowanie zakończone: {0} uszkodzonych, {1} bez zdjęcia.', msgCastRestored: 'Przywrócono obsadę dla {0} z {1} tytułów.',
                     msgCancelled: 'Anulowano.', msgInterrupted: 'Przerwano przez ponowne uruchomienie serwera.', msgError: 'Błąd: {0}',
                     msgScanStarted: 'Rozpoczęto skanowanie…', msgRepairStarted: 'Rozpoczęto naprawę…', msgCastStarted: 'Rozpoczęto przywracanie obsady…', msgStopping: 'Zatrzymywanie…', msgRepairingTitle: 'Naprawianie tytułu…',
-                    alreadyRunning: 'Image Repair już działa.', statusFailed: 'Nie udało się wczytać stanu.'
+                    alreadyRunning: 'Image Repair już działa.', statusFailed: 'Nie udało się wczytać stanu.', langLabel: 'Język tej strony', langAuto: 'Automatycznie – język serwera ({0})'
                 },
                 pt: {
                     intro: 'Encontra atores e membros da equipa cujas imagens estão em falta ou danificadas (mosaicos cinzentos em «Elenco e equipa») e transfere-as novamente dos seus fornecedores de metadados.',
@@ -410,21 +419,36 @@
                     msgDoneRepair: 'Concluído: {0} de {1} imagens reparadas.', msgDoneScan: 'Análise concluída: {0} danificadas, {1} sem imagem.', msgCastRestored: 'Elenco restaurado em {0} de {1} títulos.',
                     msgCancelled: 'Cancelado.', msgInterrupted: 'Interrompido pelo reinício do servidor.', msgError: 'Erro: {0}',
                     msgScanStarted: 'Análise iniciada…', msgRepairStarted: 'Reparação iniciada…', msgCastStarted: 'Restauro do elenco iniciado…', msgStopping: 'A parar…', msgRepairingTitle: 'A reparar título…',
-                    alreadyRunning: 'O Image Repair já está em execução.', statusFailed: 'Não foi possível carregar o estado.'
+                    alreadyRunning: 'O Image Repair já está em execução.', statusFailed: 'Não foi possível carregar o estado.', langLabel: 'Idioma desta página', langAuto: 'Automático – idioma do servidor ({0})'
                 }
             };
 
+            // Names of the languages in their own language (shown in the language selector).
+            var LANG_NAMES = { en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', it: 'Italiano', nl: 'Nederlands', pl: 'Polski', pt: 'Português' };
+
+            var uiLanguage = '';   // chosen in the selector ('' = automatic)
+            var serverLang = null; // server display language, e.g. 'de'
+
+            function shortLang(c) { return (c || '').toLowerCase().split(/[-_]/)[0]; }
+
+            // Manual choice first, then the server language, then Jellyfin / browser language, then English.
             function detectLang() {
-                var candidates = [document.documentElement.getAttribute('lang'), navigator.language].concat(navigator.languages || []);
+                if (uiLanguage && I18N[uiLanguage]) { return uiLanguage; }
+                var candidates = [serverLang, document.documentElement.getAttribute('lang'), navigator.language].concat(navigator.languages || []);
                 for (var i = 0; i < candidates.length; i++) {
-                    var c = (candidates[i] || '').toLowerCase().split(/[-_]/)[0];
+                    var c = shortLang(candidates[i]);
                     if (I18N[c]) { return c; }
                 }
                 return 'en';
             }
 
+            function detectLocale() {
+                if (uiLanguage) { return uiLanguage; }
+                return serverLang || document.documentElement.getAttribute('lang') || navigator.language || 'en';
+            }
+
             var lang = detectLang();
-            var locale = document.documentElement.getAttribute('lang') || navigator.language || 'en';
+            var locale = detectLocale();
 
             function t(key) {
                 var s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
@@ -676,18 +700,73 @@
                 $('irLimitHint').textContent = max > 0 ? t('hintLimit', n(max)) : t('hintNoLimit');
             }
 
+            var limitMax = null;
+
+            function fillLangSelect() {
+                var sel = $('irLang');
+                var serverName = LANG_NAMES[shortLang(serverLang)] || serverLang || '…';
+                var html = '<option value="">' + esc(t('langAuto', serverName)) + '</option>';
+                Object.keys(LANG_NAMES).forEach(function (code) {
+                    html += '<option value="' + code + '">' + esc(LANG_NAMES[code]) + '</option>';
+                });
+                sel.innerHTML = html;
+                sel.value = uiLanguage && LANG_NAMES[uiLanguage] ? uiLanguage : '';
+            }
+
+            // Re-translate the whole page after the language changed.
+            function relocalize() {
+                lang = detectLang();
+                locale = detectLocale();
+                applyStaticTexts();
+                fillLangSelect();
+                if (limitMax !== null) { updateLimitHint(limitMax); }
+                poll();
+                loadPaths();
+                loadBackups();
+            }
+
+            function loadServerLanguage() {
+                ApiClient.getJSON(ApiClient.getUrl('ImageRepair/ServerLanguage')).then(function (r) {
+                    var newLang = r && r.Language ? r.Language : null;
+                    if (newLang !== serverLang) {
+                        serverLang = newLang;
+                        relocalize();
+                    }
+                }, function () { /* keep browser language */ });
+            }
+
             function loadConfig() {
                 ApiClient.getPluginConfiguration(pluginId).then(function (c) {
                     $('IncludePeopleWithoutImage').checked = c.IncludePeopleWithoutImage;
                     fields.forEach(function (f) { $(f).value = c[f]; });
-                    updateLimitHint(c.MaxPeoplePerRun);
+                    limitMax = c.MaxPeoplePerRun;
+                    var newUi = shortLang(c.UiLanguage);
+                    if (newUi !== uiLanguage) {
+                        uiLanguage = newUi;
+                        relocalize();
+                    } else {
+                        updateLimitHint(limitMax);
+                    }
+                });
+            }
+
+            // Changing the language is saved right away (no need to press "Save").
+            function saveLanguage() {
+                var chosen = $('irLang').value;
+                uiLanguage = chosen;
+                relocalize();
+                ApiClient.getPluginConfiguration(pluginId).then(function (c) {
+                    c.UiLanguage = chosen;
+                    return ApiClient.updatePluginConfiguration(pluginId, c);
                 });
             }
 
             page.addEventListener('pageshow', function () {
                 lang = detectLang();
-                locale = document.documentElement.getAttribute('lang') || navigator.language || 'en';
+                locale = detectLocale();
                 applyStaticTexts();
+                fillLangSelect();
+                loadServerLanguage();
                 loadConfig();
                 loadPaths();
                 loadBackups();
@@ -699,7 +778,9 @@
             });
 
             applyStaticTexts();
+            fillLangSelect();
 
+            $('irLang').addEventListener('change', saveLanguage);
             $('irBackupBtn').addEventListener('click', createBackup);
             $('irScan').addEventListener('click', function () { post('ImageRepair/Scan', 'msgScanStarted'); });
             $('irRepairAll').addEventListener('click', function () { post('ImageRepair/RepairAll', 'msgRepairStarted'); });
@@ -838,6 +919,7 @@
                 ApiClient.getPluginConfiguration(pluginId).then(function (c) {
                     c.IncludePeopleWithoutImage = $('IncludePeopleWithoutImage').checked;
                     fields.forEach(function (f) { c[f] = parseInt($(f).value, 10) || 0; });
+                    limitMax = c.MaxPeoplePerRun;
                     updateLimitHint(c.MaxPeoplePerRun);
                     ApiClient.updatePluginConfiguration(pluginId, c).then(Dashboard.processPluginConfigurationUpdateResult);
                 });

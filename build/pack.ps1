@@ -1,9 +1,9 @@
-﻿# Builds the plugin and creates dist\Image Repair_<version>\ + a zip, ready to copy into Jellyfin's plugins folder.
+# Builds the plugin and creates dist\Image Repair_<version>\ + a zip, ready to copy into Jellyfin's plugins folder.
 param(
-    [string]$Version = '1.8.0.0',
+    [string]$Version = '1.9.0.0',
     [string]$TargetAbi = '12.4.0.0',
     # What is new in this version (shown in Jellyfin's plugin catalog).
-    [string]$VersionChangelog = 'New list "Repaired in the last run" with all repaired people (green "Repaired", previous problem on hover), kept until the next run repairs something. Limit text now says "up to" people per run. All 8 languages.'
+    [string]$VersionChangelog = 'Language selector at the top of the settings page: automatic (server language) or a fixed language of your choice, saved immediately.'
 )
 
 $ErrorActionPreference = 'Stop'
