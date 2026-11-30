@@ -13,7 +13,13 @@
 
 Image Repair scans all actors and crew members for missing or broken images – the grey tiles in "Cast & Crew" – and re-downloads them from your metadata providers. It can also restore the cast of movies and series that lost it.
 
-<p align="center"><img src="docs/preview-missing-images.png" alt="Grey tiles in Cast &amp; Crew marked as missing images"></p>
+**Before** – grey tiles, the actor images are missing:
+
+<p align="center"><img src="docs/preview-missing-images.png" alt="Before: grey tiles in Cast &amp; Crew marked as missing images"></p>
+
+**After** – one scan & repair later, every actor has a photo again:
+
+<p align="center"><img src="docs/preview-fixed-images.png" alt="After: the same tiles repaired by Image Repair"></p>
 
 ## Features
 
