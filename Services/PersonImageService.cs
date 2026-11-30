@@ -36,6 +36,10 @@ public sealed class PersonImageService
         _libraryManager = libraryManager;
         _fileSystem = fileSystem;
         _logger = logger;
+        if (Plugin.RemovedOldVersions.Count > 0)
+        {
+            _logger.LogInformation("Image Repair: removed older plugin versions: {Folders}", string.Join(", ", Plugin.RemovedOldVersions));
+        }
         _stats = PersistedStats.Load();
         if (_stats.LastRun is not null)
         {

@@ -17,7 +17,11 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
         : base(applicationPaths, xmlSerializer)
     {
         Instance = this;
+        RemovedOldVersions = Services.OldVersionCleanup.Run(Id);
     }
+
+    /// <summary>Folders of older versions removed at startup (logged by the service).</summary>
+    public static IReadOnlyList<string> RemovedOldVersions { get; private set; } = [];
 
     public static Plugin? Instance { get; private set; }
 

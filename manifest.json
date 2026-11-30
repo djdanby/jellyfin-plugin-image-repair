@@ -9,6 +9,14 @@
         "imageUrl":  "https://raw.githubusercontent.com/djdanby/jellyfin-plugin-image-repair/main/logo.png",
         "versions":  [
                          {
+                             "version":  "1.9.1.0",
+                             "changelog":  "Fix: older installed versions of the plugin are removed automatically at startup, so the catalog no longer jumps between versions when installing.",
+                             "targetAbi":  "12.4.0.0",
+                             "sourceUrl":  "https://github.com/djdanby/jellyfin-plugin-image-repair/releases/download/v1.9.1.0/image-repair_1.9.1.0.zip",
+                             "checksum":  "b96457ada32d83e19279a6d7eaa06eed",
+                             "timestamp":  "2026-11-30T17:08:34Z"
+                         },
+                         {
                              "version":  "1.9.0.0",
                              "changelog":  "Language selector at the top of the settings page: automatic (server language) or a fixed language of your choice, saved immediately.",
                              "targetAbi":  "12.4.0.0",
