@@ -27,15 +27,45 @@ Image Repair scans all actors and crew members for missing or broken images – 
 
 ## Install
 
+### Option 1 – Plugin repository (recommended, with updates)
+
+Repository URL:
+
+```
+https://raw.githubusercontent.com/djdanby/jellyfin-plugin-image-repair/main/manifest.json
+```
+
+1. In Jellyfin open **Dashboard → Plugins → Repositories** (in the catalog: ⚙ / *Manage repositories*).
+2. Click **+**, enter the name `Image Repair` and the URL above, then **Save**.
+3. Open the **Catalog**, find **Image Repair** (category *Metadata*) and click **Install**.
+4. **Restart Jellyfin.** Then open Dashboard → Plugins → **Image Repair**.
+
+New versions appear automatically under Plugins → *Updates* (or are installed automatically if auto-update is enabled for the plugin).
+
+### Option 2 – Manual
+
 1. Download `image-repair_<version>.zip` from **Releases**.
 2. Stop Jellyfin.
 3. Unzip it into a new folder `Image Repair_<version>` inside Jellyfin's `plugins` folder
    (Windows default: `%ProgramData%\Jellyfin\Server\plugins` or `<data dir>\plugins`, Docker: `/config/plugins`).
+   Remove the folder of an older version.
 4. Start Jellyfin → Dashboard → Plugins → **Image Repair**.
+
+### Installation auf Deutsch
+
+**Über das Plugin-Repository (empfohlen, mit automatischen Updates):**
+
+1. In Jellyfin **Dashboard → Plugins → Repositorys** öffnen (im Katalog: ⚙ / *Repositorys verwalten*).
+2. Auf **+** klicken, als Name `Image Repair` und als URL
+   `https://raw.githubusercontent.com/djdanby/jellyfin-plugin-image-repair/main/manifest.json` eintragen, **Speichern**.
+3. Im **Katalog** unter *Metadaten* **Image Repair** auswählen und **Installieren** klicken.
+4. **Jellyfin neu starten** und unter Dashboard → Plugins → **Image Repair** öffnen.
+
+**Manuell:** Die ZIP-Datei unter **Releases** herunterladen, Jellyfin stoppen, den Inhalt in einen Ordner `Image Repair_<Version>` im `plugins`-Ordner von Jellyfin entpacken (alten Versionsordner entfernen) und Jellyfin starten.
 
 ## Build
 
-- Windows: run `build\pack.ps1` (needs the .NET 10 SDK). The result is in `dist\`.
+- Windows: run `build\pack.ps1` (needs the .NET 10 SDK). The result is in `dist\`, and `manifest.json` gets an entry for the new version – upload the zip as GitHub release `v<version>` so the repository URL works.
 - `tools\PluginErstellen` contains a small launcher (`Plugin erstellen.exe`) that runs the build with a double click and can copy the plugin into a local Jellyfin.
 
 ## API (admin only)

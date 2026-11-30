@@ -1,5 +1,10 @@
 # Builds the plugin and creates dist\Image Repair_<version>\ + a zip, ready to copy into Jellyfin's plugins folder.
-param([string]$Version = '1.4.0.0', [string]$TargetAbi = '12.4.0.0')
+param(
+    [string]$Version = '1.4.0.0',
+    [string]$TargetAbi = '12.4.0.0',
+    # What is new in this version (shown in Jellyfin's plugin catalog).
+    [string]$VersionChangelog = '"Repair a single title" now searches your library while typing (poster, year, movie/series) - no item ID needed. Installable via plugin repository.'
+)
 
 $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
@@ -42,3 +47,6 @@ Compress-Archive -Path (Join-Path $folder '*') -DestinationPath $zip
 $md5 = (Get-FileHash $zip -Algorithm MD5).Hash.ToLower()
 Write-Output "Plugin folder: $folder"
 Write-Output "Zip:           $zip (md5 $md5)"
+
+# Plugin repository manifest (the zip must then be uploaded as release v<Version>).
+& (Join-Path $PSScriptRoot 'update-manifest.ps1') -Version $Version -Zip $zip -Changelog $VersionChangelog -TargetAbi $TargetAbi
