@@ -30,7 +30,15 @@ public enum RunState
     Failed
 }
 
-public sealed record PersonImageIssue(Guid PersonId, string Name, PersonImageProblem Problem, string? ImagePath);
+/// <param name="LastSearchedUtc">For <see cref="PersonImageProblem.NoImage"/>: when the online databases were last searched without result (null = not searched yet).</param>
+/// <param name="NextSearchUtc">When the next automatic search for this person is due.</param>
+public sealed record PersonImageIssue(
+    Guid PersonId,
+    string Name,
+    PersonImageProblem Problem,
+    string? ImagePath,
+    DateTime? LastSearchedUtc = null,
+    DateTime? NextSearchUtc = null);
 
 /// <summary>
 /// Live status of the current (or last) run. Polled by the settings page.

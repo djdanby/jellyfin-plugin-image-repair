@@ -80,7 +80,8 @@ public class ImageRepairController : ControllerBase
     [ProducesResponseType(StatusCodes.Status202Accepted)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public ActionResult RepairItem([FromRoute] Guid itemId)
-        => _service.StartInBackground(true, itemId) ? Accepted() : Conflict("Already running.");
+        // A title without any cast first gets its cast restored, otherwise there is nothing to repair.
+        => _service.StartInBackground(true, itemId, restoreCast: true) ? Accepted() : Conflict("Already running.");
 
     /// <summary>Stops the running scan / repair.</summary>
     [HttpPost("Cancel")]

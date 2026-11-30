@@ -86,7 +86,7 @@ public sealed class PersonImageService
     /// <summary>
     /// Starts a scan (optionally with repair) in the background. Returns false if a run is already active.
     /// </summary>
-    public bool StartInBackground(bool repair, Guid? itemId)
+    public bool StartInBackground(bool repair, Guid? itemId, bool restoreCast = false)
     {
         if (_status.IsRunning)
         {
@@ -97,7 +97,7 @@ public sealed class PersonImageService
         {
             try
             {
-                await RunAsync(repair, itemId, null, CancellationToken.None).ConfigureAwait(false);
+                await RunAsync(repair, itemId, null, CancellationToken.None, restoreCast).ConfigureAwait(false);
             }
             catch (Exception ex)
             {
@@ -213,6 +213,8 @@ public sealed class PersonImageService
     private List<PersonImageIssue> ScanCore(Guid? itemId, RunStatus status, Action<double> report, CancellationToken ct)
     {
         var minSize = Config.MinValidFileSizeBytes;
+        var retryDays = Math.Max(0, Config.RetryWithoutImageAfterDays);
+        var retryState = RetryState.Load();
 
         // 1) Titles in scope (movies + series, or the single item).
         List<BaseItem> titles;
@@ -279,7 +281,14 @@ public sealed class PersonImageService
                     case PersonImageProblem.NoImage: status.NoImage++; break;
                 }
 
-                issues.Add(new PersonImageIssue(person.Id, person.Name ?? "?", problem.Value, path));
+                DateTime? lastSearched = null, nextSearch = null;
+                if (problem.Value == PersonImageProblem.NoImage && retryState.TryGet(person.Id, out var tried))
+                {
+                    lastSearched = tried;
+                    nextSearch = tried.AddDays(retryDays);
+                }
+
+                issues.Add(new PersonImageIssue(person.Id, person.Name ?? "?", problem.Value, path, lastSearched, nextSearch));
             }
 
             status.PeopleScanned = i + 1;
@@ -495,7 +504,9 @@ public sealed class PersonImageService
                         status.StillBroken++;
                         if (issue.Problem == PersonImageProblem.NoImage)
                         {
-                            retryState.Set(person.Id, DateTime.UtcNow);
+                            var now = DateTime.UtcNow;
+                            retryState.Set(person.Id, now);
+                            MarkSearched(person.Id, now, now.AddDays(Math.Max(0, config.RetryWithoutImageAfterDays)));
                         }
                     }
                 }
@@ -531,6 +542,21 @@ public sealed class PersonImageService
         _logger.LogInformation(
             "Image Repair finished: {Total} attempted, {Fixed} fixed, {Still} still without image, {Errors} errors.",
             status.RepairTotal, status.Fixed, status.StillBroken, status.Errors);
+    }
+
+    /// <summary>Updates the open-issues list so the page shows "searched, nothing found, next try on ...".</summary>
+    private void MarkSearched(Guid personId, DateTime searchedUtc, DateTime nextUtc)
+    {
+        lock (_sync)
+        {
+            for (var i = 0; i < _openIssues.Count; i++)
+            {
+                if (_openIssues[i].PersonId == personId)
+                {
+                    _openIssues[i] = _openIssues[i] with { LastSearchedUtc = searchedUtc, NextSearchUtc = nextUtc };
+                }
+            }
+        }
     }
 
     private void RemoveFixedIssues(HashSet<Guid> fixedIds)
