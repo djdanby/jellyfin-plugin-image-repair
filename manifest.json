@@ -2,12 +2,20 @@
     {
         "guid":  "6f1d2c7a-3b8e-4f5a-9c21-7e4b0d9a1f63",
         "name":  "Image Repair",
-        "description":  "[WORK IN PROGRESS - still in testing, please back up your data folder first] Image Repair scans all actors and crew members for missing or broken images - the grey tiles in \"Cast \u0026 Crew\" - and re-downloads them from your metadata providers. It can also restore the cast of movies and series that lost it. Live status page, nightly scheduled task, single-title repair with search. Available in English, German, French, Spanish, Italian, Dutch, Polish and Portuguese.",
+        "description":  "[WORK IN PROGRESS - still in testing, please create a backup first] Image Repair scans all actors and crew members for missing or broken images - the grey tiles in \"Cast \u0026 Crew\" - and re-downloads them from your metadata providers. It can also restore the cast of movies and series that lost it. Live status page, nightly scheduled task, single-title repair with search, one-click database backup. Available in English, German, French, Spanish, Italian, Dutch, Polish and Portuguese.",
         "overview":  "[Work in progress] Finds and repairs missing or broken cast \u0026 crew images.",
         "owner":  "RostigerSpieler",
         "category":  "Metadata",
         "imageUrl":  "https://raw.githubusercontent.com/djdanby/jellyfin-plugin-image-repair/main/logo.png",
         "versions":  [
+                         {
+                             "version":  "1.7.0.0",
+                             "changelog":  "New: one-click backup of the Jellyfin database (optionally with images \u0026 metadata) using Jellyfin\u0027s own backup service, with a list of existing backups. Restore via Dashboard -\u003e Backups. All 8 languages.",
+                             "targetAbi":  "12.4.0.0",
+                             "sourceUrl":  "https://github.com/djdanby/jellyfin-plugin-image-repair/releases/download/v1.7.0.0/image-repair_1.7.0.0.zip",
+                             "checksum":  "51596ec9ef68f2dd40933dd32b13d76e",
+                             "timestamp":  "2026-11-30T15:02:41Z"
+                         },
                          {
                              "version":  "1.6.1.0",
                              "changelog":  "Per-run limit hint is now larger, red and has more space before the next section.",

@@ -1,4 +1,4 @@
-# Adds / updates a version entry in manifest.json (Jellyfin plugin repository manifest).
+﻿# Adds / updates a version entry in manifest.json (Jellyfin plugin repository manifest).
 # Jellyfin reads it from: https://raw.githubusercontent.com/djdanby/jellyfin-plugin-image-repair/main/manifest.json
 param(
     [Parameter(Mandatory)] [string]$Version,
@@ -35,7 +35,7 @@ $versions = @([pscustomobject]$entry) + $versions | Sort-Object { [version]$_.ve
 $plugin = [ordered]@{
     guid        = '6f1d2c7a-3b8e-4f5a-9c21-7e4b0d9a1f63'
     name        = 'Image Repair'
-    description = '[WORK IN PROGRESS - still in testing, please back up your data folder first] Image Repair scans all actors and crew members for missing or broken images - the grey tiles in "Cast & Crew" - and re-downloads them from your metadata providers. It can also restore the cast of movies and series that lost it. Live status page, nightly scheduled task, single-title repair with search. Available in English, German, French, Spanish, Italian, Dutch, Polish and Portuguese.'
+    description = '[WORK IN PROGRESS - still in testing, please create a backup first] Image Repair scans all actors and crew members for missing or broken images - the grey tiles in "Cast & Crew" - and re-downloads them from your metadata providers. It can also restore the cast of movies and series that lost it. Live status page, nightly scheduled task, single-title repair with search, one-click database backup. Available in English, German, French, Spanish, Italian, Dutch, Polish and Portuguese.'
     overview    = '[Work in progress] Finds and repairs missing or broken cast & crew images.'
     owner       = 'RostigerSpieler'
     category    = 'Metadata'

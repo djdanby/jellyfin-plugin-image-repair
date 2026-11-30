@@ -6,10 +6,10 @@
 
 > [!CAUTION]
 > **🚧 Work in progress – this plugin is still in testing.**
-> It works, but it has only been tested on a few servers so far. Please **back up your Jellyfin `data` folder** before the first repair run and report problems via *Issues*.
+> It works, but it has only been tested on a few servers so far. Please **create a backup first** (button *Create backup now* on the plugin page, or back up your Jellyfin `data` folder) and report problems via *Issues*.
 >
 > **🚧 In Entwicklung – dieses Plugin befindet sich noch in der Testphase.**
-> Es funktioniert, wurde bisher aber nur auf wenigen Servern getestet. Bitte vor der ersten Reparatur den Jellyfin-Ordner `data` sichern und Probleme über *Issues* melden.
+> Es funktioniert, wurde bisher aber nur auf wenigen Servern getestet. Bitte vor der ersten Reparatur **ein Backup erstellen** (Knopf *Backup jetzt erstellen* auf der Plugin-Seite oder den Jellyfin-Ordner `data` sichern) und Probleme über *Issues* melden.
 
 Image Repair scans all actors and crew members for missing or broken images – the grey tiles in "Cast & Crew" – and re-downloads them from your metadata providers. It can also restore the cast of movies and series that lost it.
 
@@ -17,6 +17,7 @@ Image Repair scans all actors and crew members for missing or broken images – 
 
 - **Live status page** (Dashboard → Plugins → Image Repair): images checked, movies & series checked, broken images, people without image, titles with broken cast images, titles without cast, fixed images – with progress bar and auto refresh.
 - **Buttons:** *Start scan* (read-only), *Scan & repair all*, *Restore missing cast & images*, *Stop*, and repair of a single title – just start typing its name and pick it from the suggestions (poster, year, movie/series).
+- **One-click backup:** creates a backup of the Jellyfin database (optionally with images & metadata) using Jellyfin's own backup service – recommended before the first repair. Lists existing backups; restore via Dashboard → Backups.
 - **Storage locations:** shows where Jellyfin stores cast & crew images and its other data, for Windows and Docker.
 - **Scheduled tasks:** *Repair cast & crew images* (daily 04:00) and *Restore missing cast & images* (manual).
 - **Multilingual:** English, German, French, Spanish, Italian, Dutch, Polish and Portuguese. The settings page follows the language selected in Jellyfin, the scheduled tasks follow the server language; anything else falls back to English.
@@ -77,4 +78,4 @@ New versions appear automatically under Plugins → *Updates* (or are installed 
 
 ## API (admin only)
 
-`GET /ImageRepair/Status`, `GET /ImageRepair/Paths`, `POST /ImageRepair/Scan`, `POST /ImageRepair/RepairAll`, `POST /ImageRepair/RestoreCast`, `POST /ImageRepair/Item/{id}`, `POST /ImageRepair/Cancel`
+`GET /ImageRepair/Status`, `GET /ImageRepair/Paths`, `GET /ImageRepair/Backups`, `POST /ImageRepair/Backup?metadata=false`, `POST /ImageRepair/Scan`, `POST /ImageRepair/RepairAll`, `POST /ImageRepair/RestoreCast`, `POST /ImageRepair/Item/{id}`, `POST /ImageRepair/Cancel`
