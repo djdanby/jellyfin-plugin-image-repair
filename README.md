@@ -79,11 +79,6 @@ New versions appear automatically under Plugins → *Updates* (or are installed 
 
 **Manuell:** Die ZIP-Datei unter **Releases** herunterladen, Jellyfin stoppen, den Inhalt in einen Ordner `Image Repair_<Version>` im `plugins`-Ordner von Jellyfin entpacken (alten Versionsordner entfernen) und Jellyfin starten.
 
-## Build
-
-- Windows: run `build\pack.ps1` (needs the .NET 10 SDK). The result is in `dist\`, and `manifest.json` gets an entry for the new version – upload the zip as GitHub release `v<version>` so the repository URL works.
-- `tools\PluginErstellen` contains a small launcher (`Plugin erstellen.exe`) that runs the build with a double click and can copy the plugin into a local Jellyfin.
-
 ## API (admin only)
 
 `GET /ImageRepair/Status`, `GET /ImageRepair/Paths`, `GET /ImageRepair/Backups`, `POST /ImageRepair/Backup?metadata=false`, `POST /ImageRepair/Scan`, `POST /ImageRepair/RepairAll`, `POST /ImageRepair/RestoreCast`, `POST /ImageRepair/Item/{id}`, `POST /ImageRepair/Cancel`
