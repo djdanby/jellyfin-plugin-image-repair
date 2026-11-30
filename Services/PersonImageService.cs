@@ -64,7 +64,7 @@ public sealed class PersonImageService
                 AllTimeRuns = _stats.TotalRuns,
                 AllTimeFixed = _stats.TotalFixed,
                 LastFinishedUtc = _stats.LastRun?.FinishedUtc,
-                OpenIssues = _openIssues.Take(300).ToList(),
+                OpenIssues = _openIssues.Take(MaxIssuesKept).ToList(),
                 OpenIssuesTotal = _openIssuesTotal
             };
         }

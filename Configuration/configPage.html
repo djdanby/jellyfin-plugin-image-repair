@@ -22,6 +22,7 @@
         #ImageRepairConfigPage .ir-state.bad { background: #c62828; color: #fff; }
         #ImageRepairConfigPage .ir-buttons { display: flex; gap: .5em; flex-wrap: wrap; }
         #ImageRepairConfigPage .ir-list td { padding: 2px 10px 2px 0; }
+        #ImageRepairConfigPage .ir-list td.ir-prob { text-align: right; white-space: nowrap; padding-right: 4px; }
         #ImageRepairConfigPage .ir-path { display: flex; align-items: center; gap: .75em; padding: .55em .8em; border-radius: 6px; background: rgba(255,255,255,.04); margin-bottom: .4em; flex-wrap: wrap; }
         #ImageRepairConfigPage .ir-path.main { background: rgba(0,164,220,.14); border-left: 3px solid #00a4dc; }
         #ImageRepairConfigPage .ir-path .lbl { min-width: 13em; font-size: .9em; opacity: .8; }
@@ -155,8 +156,8 @@
                     dockerHint: 'Paths are inside the container. On the host they are below the folder you mounted to /config (or /cache, /metadata), e.g. /config/metadata/People → <your config volume>/metadata/People.',
                     pathPeople: 'Cast & crew images (People)', pathPeopleHint: 'One sub-folder per first letter, then one folder per person with folder.jpg / poster.jpg.',
                     pathMetadata: 'Metadata (main folder)', pathProgramData: 'Program data (main folder)', pathDatabase: 'Database', pathConfig: 'Configuration', pathPlugins: 'Plugins', pathImageCache: 'Image cache', pathLogs: 'Logs',
-                    openIssues: 'Open issues', showing: 'showing {0}', runScanHint: 'Run a scan to see affected people.', noIssues: 'No open issues.',
-                    pFileMissing: 'File missing on disk', pFileCorrupt: 'File broken / empty', pRemoteNotDownloaded: 'Never downloaded', pNoImage: 'No image found in any online database (next try: {0})', pNoImageNew: 'No image yet – will be searched in the online databases during repair',
+                    openIssues: 'Open issues', showing: 'showing {0} of {1}', runScanHint: 'Run a scan to see affected people.', noIssues: 'No open issues.',
+                    pFileMissing: 'File missing on disk', pFileCorrupt: 'File broken / empty', pRemoteNotDownloaded: 'Never downloaded', pNoImage: 'No image found in any online database', pNoImageNew: 'Not searched yet', nextTry: 'Next try: {0}',
                     singleTitle: 'Repair a single title', itemIdLabel: 'Movie or series title (or item ID / URL)', searchNoMatch: 'No matching movie or series found.', searchSelected: 'Selected', typeMovie: 'Movie', typeSeries: 'Series', pickTitle: 'Please pick a title from the list (or paste an item ID / URL).', btnRepairItem: 'Repair cast of this title', invalidId: 'Please enter a valid item ID.',
                     settings: 'Settings', optWithoutImage: 'Also try people without any image (blue tiles)', optRetryDays: 'Retry people without image after (days)',
                     optMaxPeople: 'Max. people repaired per run (0 = unlimited)', optDelay: 'Delay between downloads (ms)', optMinSize: 'Files smaller than this count as broken (bytes)', btnSave: 'Save',
@@ -184,8 +185,8 @@
                     dockerHint: 'Die Pfade gelten innerhalb des Containers. Auf dem Host liegen sie unter dem Ordner, den du nach /config (bzw. /cache, /metadata) eingebunden hast, z. B. /config/metadata/People → <dein Config-Volume>/metadata/People.',
                     pathPeople: 'Bilder von Besetzung & Mitwirkenden (People)', pathPeopleHint: 'Ein Unterordner pro Anfangsbuchstabe, darin ein Ordner pro Person mit folder.jpg / poster.jpg.',
                     pathMetadata: 'Metadaten (Hauptordner)', pathProgramData: 'Programmdaten (Hauptordner)', pathDatabase: 'Datenbank', pathConfig: 'Konfiguration', pathPlugins: 'Plugins', pathImageCache: 'Bild-Cache', pathLogs: 'Protokolle',
-                    openIssues: 'Offene Probleme', showing: '{0} angezeigt', runScanHint: 'Starte einen Scan, um betroffene Personen zu sehen.', noIssues: 'Keine offenen Probleme.',
-                    pFileMissing: 'Datei fehlt auf der Festplatte', pFileCorrupt: 'Datei defekt / leer', pRemoteNotDownloaded: 'Nie heruntergeladen', pNoImage: 'Kein Bild in einer Online-Datenbank gefunden (nächster Versuch: {0})', pNoImageNew: 'Noch kein Bild – wird beim Reparieren in den Online-Datenbanken gesucht',
+                    openIssues: 'Offene Probleme', showing: '{0} von {1} angezeigt', runScanHint: 'Starte einen Scan, um betroffene Personen zu sehen.', noIssues: 'Keine offenen Probleme.',
+                    pFileMissing: 'Datei fehlt auf der Festplatte', pFileCorrupt: 'Datei defekt / leer', pRemoteNotDownloaded: 'Nie heruntergeladen', pNoImage: 'Kein Bild in einer Online-Datenbank gefunden', pNoImageNew: 'Noch nicht gesucht', nextTry: 'Nächster Versuch: {0}',
                     singleTitle: 'Einzelnen Titel reparieren', itemIdLabel: 'Titel des Films oder der Serie (oder Item-ID / URL)', searchNoMatch: 'Kein passender Film und keine passende Serie gefunden.', searchSelected: 'Ausgewählt', typeMovie: 'Film', typeSeries: 'Serie', pickTitle: 'Bitte einen Titel aus der Liste auswählen (oder eine Item-ID / URL einfügen).', btnRepairItem: 'Besetzung dieses Titels reparieren', invalidId: 'Bitte eine gültige Item-ID eingeben.',
                     settings: 'Einstellungen', optWithoutImage: 'Auch Personen ganz ohne Bild versuchen (blaue Kacheln)', optRetryDays: 'Personen ohne Bild erneut versuchen nach (Tagen)',
                     optMaxPeople: 'Max. reparierte Personen pro Lauf (0 = unbegrenzt)', optDelay: 'Pause zwischen Downloads (ms)', optMinSize: 'Dateien kleiner als dieser Wert gelten als defekt (Bytes)', btnSave: 'Speichern',
@@ -213,8 +214,8 @@
                     dockerHint: 'Les chemins sont ceux du conteneur. Sur l’hôte, ils se trouvent sous le dossier monté sur /config (ou /cache, /metadata), p. ex. /config/metadata/People → <votre volume config>/metadata/People.',
                     pathPeople: 'Images de la distribution (People)', pathPeopleHint: 'Un sous-dossier par initiale, puis un dossier par personne avec folder.jpg / poster.jpg.',
                     pathMetadata: 'Métadonnées (dossier principal)', pathProgramData: 'Données du programme (dossier principal)', pathDatabase: 'Base de données', pathConfig: 'Configuration', pathPlugins: 'Extensions', pathImageCache: 'Cache d’images', pathLogs: 'Journaux',
-                    openIssues: 'Problèmes en cours', showing: '{0} affichés', runScanHint: 'Lancez une analyse pour voir les personnes concernées.', noIssues: 'Aucun problème en cours.',
-                    pFileMissing: 'Fichier absent du disque', pFileCorrupt: 'Fichier endommagé / vide', pRemoteNotDownloaded: 'Jamais téléchargé', pNoImage: 'Aucune image trouvée dans les bases de données en ligne (prochain essai : {0})', pNoImageNew: 'Pas encore d’image – sera recherchée dans les bases de données en ligne lors de la réparation',
+                    openIssues: 'Problèmes en cours', showing: '{0} sur {1} affichés', runScanHint: 'Lancez une analyse pour voir les personnes concernées.', noIssues: 'Aucun problème en cours.',
+                    pFileMissing: 'Fichier absent du disque', pFileCorrupt: 'Fichier endommagé / vide', pRemoteNotDownloaded: 'Jamais téléchargé', pNoImage: 'Aucune image trouvée dans une base de données en ligne', pNoImageNew: 'Pas encore recherché', nextTry: 'Prochain essai : {0}',
                     singleTitle: 'Réparer un seul titre', itemIdLabel: 'Titre du film ou de la série (ou ID / URL)', searchNoMatch: 'Aucun film ni aucune série correspondant.', searchSelected: 'Sélectionné', typeMovie: 'Film', typeSeries: 'Série', pickTitle: 'Veuillez choisir un titre dans la liste (ou coller un ID / une URL).', btnRepairItem: 'Réparer la distribution de ce titre', invalidId: 'Veuillez saisir un ID valide.',
                     settings: 'Paramètres', optWithoutImage: 'Essayer aussi les personnes sans image (vignettes bleues)', optRetryDays: 'Réessayer les personnes sans image après (jours)',
                     optMaxPeople: 'Nombre max. de personnes réparées par exécution (0 = illimité)', optDelay: 'Pause entre les téléchargements (ms)', optMinSize: 'Fichiers plus petits considérés comme endommagés (octets)', btnSave: 'Enregistrer',
@@ -242,8 +243,8 @@
                     dockerHint: 'Las rutas son las del contenedor. En el host están bajo la carpeta montada en /config (o /cache, /metadata), p. ej. /config/metadata/People → <tu volumen config>/metadata/People.',
                     pathPeople: 'Imágenes del reparto (People)', pathPeopleHint: 'Una subcarpeta por inicial y dentro una carpeta por persona con folder.jpg / poster.jpg.',
                     pathMetadata: 'Metadatos (carpeta principal)', pathProgramData: 'Datos del programa (carpeta principal)', pathDatabase: 'Base de datos', pathConfig: 'Configuración', pathPlugins: 'Complementos', pathImageCache: 'Caché de imágenes', pathLogs: 'Registros',
-                    openIssues: 'Problemas pendientes', showing: 'mostrando {0}', runScanHint: 'Inicia un análisis para ver las personas afectadas.', noIssues: 'No hay problemas pendientes.',
-                    pFileMissing: 'Archivo no está en el disco', pFileCorrupt: 'Archivo dañado / vacío', pRemoteNotDownloaded: 'Nunca descargado', pNoImage: 'No se encontró ninguna imagen en las bases de datos en línea (próximo intento: {0})', pNoImageNew: 'Aún sin imagen – se buscará en las bases de datos en línea al reparar',
+                    openIssues: 'Problemas pendientes', showing: 'mostrando {0} de {1}', runScanHint: 'Inicia un análisis para ver las personas afectadas.', noIssues: 'No hay problemas pendientes.',
+                    pFileMissing: 'Archivo no está en el disco', pFileCorrupt: 'Archivo dañado / vacío', pRemoteNotDownloaded: 'Nunca descargado', pNoImage: 'No se encontró imagen en ninguna base de datos en línea', pNoImageNew: 'Aún no buscado', nextTry: 'Próximo intento: {0}',
                     singleTitle: 'Reparar un solo título', itemIdLabel: 'Título de la película o serie (o ID / URL)', searchNoMatch: 'No se encontró ninguna película o serie.', searchSelected: 'Seleccionado', typeMovie: 'Película', typeSeries: 'Serie', pickTitle: 'Elige un título de la lista (o pega un ID / URL).', btnRepairItem: 'Reparar el reparto de este título', invalidId: 'Introduce un ID válido.',
                     settings: 'Ajustes', optWithoutImage: 'Probar también personas sin imagen (mosaicos azules)', optRetryDays: 'Reintentar personas sin imagen después de (días)',
                     optMaxPeople: 'Máx. personas reparadas por ejecución (0 = sin límite)', optDelay: 'Pausa entre descargas (ms)', optMinSize: 'Archivos más pequeños se consideran dañados (bytes)', btnSave: 'Guardar',
@@ -271,8 +272,8 @@
                     dockerHint: 'I percorsi sono quelli del container. Sull’host si trovano sotto la cartella montata su /config (o /cache, /metadata), ad es. /config/metadata/People → <il tuo volume config>/metadata/People.',
                     pathPeople: 'Immagini del cast (People)', pathPeopleHint: 'Una sottocartella per iniziale, poi una cartella per persona con folder.jpg / poster.jpg.',
                     pathMetadata: 'Metadati (cartella principale)', pathProgramData: 'Dati del programma (cartella principale)', pathDatabase: 'Database', pathConfig: 'Configurazione', pathPlugins: 'Plugin', pathImageCache: 'Cache immagini', pathLogs: 'Log',
-                    openIssues: 'Problemi aperti', showing: '{0} mostrati', runScanHint: 'Avvia una scansione per vedere le persone interessate.', noIssues: 'Nessun problema aperto.',
-                    pFileMissing: 'File assente sul disco', pFileCorrupt: 'File danneggiato / vuoto', pRemoteNotDownloaded: 'Mai scaricato', pNoImage: 'Nessuna immagine trovata nei database online (prossimo tentativo: {0})', pNoImageNew: 'Ancora nessuna immagine – verrà cercata nei database online durante la riparazione',
+                    openIssues: 'Problemi aperti', showing: '{0} di {1} mostrati', runScanHint: 'Avvia una scansione per vedere le persone interessate.', noIssues: 'Nessun problema aperto.',
+                    pFileMissing: 'File assente sul disco', pFileCorrupt: 'File danneggiato / vuoto', pRemoteNotDownloaded: 'Mai scaricato', pNoImage: 'Nessuna immagine trovata in un database online', pNoImageNew: 'Non ancora cercato', nextTry: 'Prossimo tentativo: {0}',
                     singleTitle: 'Ripara un singolo titolo', itemIdLabel: 'Titolo del film o della serie (o ID / URL)', searchNoMatch: 'Nessun film o serie corrispondente.', searchSelected: 'Selezionato', typeMovie: 'Film', typeSeries: 'Serie', pickTitle: 'Scegli un titolo dall’elenco (oppure incolla un ID / URL).', btnRepairItem: 'Ripara il cast di questo titolo', invalidId: 'Inserisci un ID valido.',
                     settings: 'Impostazioni', optWithoutImage: 'Prova anche le persone senza immagine (riquadri blu)', optRetryDays: 'Riprova le persone senza immagine dopo (giorni)',
                     optMaxPeople: 'Max. persone riparate per esecuzione (0 = illimitato)', optDelay: 'Pausa tra i download (ms)', optMinSize: 'File più piccoli considerati danneggiati (byte)', btnSave: 'Salva',
@@ -300,8 +301,8 @@
                     dockerHint: 'De paden gelden binnen de container. Op de host staan ze onder de map die je aan /config (of /cache, /metadata) hebt gekoppeld, bijv. /config/metadata/People → <je config-volume>/metadata/People.',
                     pathPeople: 'Afbeeldingen van cast & crew (People)', pathPeopleHint: 'Eén submap per beginletter, daarin één map per persoon met folder.jpg / poster.jpg.',
                     pathMetadata: 'Metadata (hoofdmap)', pathProgramData: 'Programmagegevens (hoofdmap)', pathDatabase: 'Database', pathConfig: 'Configuratie', pathPlugins: 'Plug-ins', pathImageCache: 'Afbeeldingscache', pathLogs: 'Logboeken',
-                    openIssues: 'Openstaande problemen', showing: '{0} weergegeven', runScanHint: 'Start een scan om de betreffende personen te zien.', noIssues: 'Geen openstaande problemen.',
-                    pFileMissing: 'Bestand ontbreekt op schijf', pFileCorrupt: 'Bestand beschadigd / leeg', pRemoteNotDownloaded: 'Nooit gedownload', pNoImage: 'Geen afbeelding gevonden in een online database (volgende poging: {0})', pNoImageNew: 'Nog geen afbeelding – wordt bij het herstellen in de online databases gezocht',
+                    openIssues: 'Openstaande problemen', showing: '{0} van {1} weergegeven', runScanHint: 'Start een scan om de betreffende personen te zien.', noIssues: 'Geen openstaande problemen.',
+                    pFileMissing: 'Bestand ontbreekt op schijf', pFileCorrupt: 'Bestand beschadigd / leeg', pRemoteNotDownloaded: 'Nooit gedownload', pNoImage: 'Geen afbeelding gevonden in een online database', pNoImageNew: 'Nog niet gezocht', nextTry: 'Volgende poging: {0}',
                     singleTitle: 'Eén titel herstellen', itemIdLabel: 'Titel van de film of serie (of item-ID / URL)', searchNoMatch: 'Geen passende film of serie gevonden.', searchSelected: 'Geselecteerd', typeMovie: 'Film', typeSeries: 'Serie', pickTitle: 'Kies een titel uit de lijst (of plak een item-ID / URL).', btnRepairItem: 'Cast van deze titel herstellen', invalidId: 'Voer een geldige item-ID in.',
                     settings: 'Instellingen', optWithoutImage: 'Ook personen zonder afbeelding proberen (blauwe tegels)', optRetryDays: 'Personen zonder afbeelding opnieuw proberen na (dagen)',
                     optMaxPeople: 'Max. herstelde personen per run (0 = onbeperkt)', optDelay: 'Pauze tussen downloads (ms)', optMinSize: 'Kleinere bestanden gelden als beschadigd (bytes)', btnSave: 'Opslaan',
@@ -329,8 +330,8 @@
                     dockerHint: 'Ścieżki dotyczą wnętrza kontenera. Na hoście znajdują się w folderze zamontowanym jako /config (lub /cache, /metadata), np. /config/metadata/People → <twój wolumen config>/metadata/People.',
                     pathPeople: 'Zdjęcia obsady i ekipy (People)', pathPeopleHint: 'Jeden podfolder na pierwszą literę, w nim folder dla każdej osoby z folder.jpg / poster.jpg.',
                     pathMetadata: 'Metadane (folder główny)', pathProgramData: 'Dane programu (folder główny)', pathDatabase: 'Baza danych', pathConfig: 'Konfiguracja', pathPlugins: 'Wtyczki', pathImageCache: 'Pamięć podręczna obrazów', pathLogs: 'Dzienniki',
-                    openIssues: 'Otwarte problemy', showing: 'wyświetlono {0}', runScanHint: 'Uruchom skanowanie, aby zobaczyć osoby, których to dotyczy.', noIssues: 'Brak otwartych problemów.',
-                    pFileMissing: 'Brak pliku na dysku', pFileCorrupt: 'Plik uszkodzony / pusty', pRemoteNotDownloaded: 'Nigdy nie pobrano', pNoImage: 'Nie znaleziono zdjęcia w żadnej internetowej bazie danych (kolejna próba: {0})', pNoImageNew: 'Jeszcze brak zdjęcia – zostanie wyszukane w internetowych bazach danych podczas naprawy',
+                    openIssues: 'Otwarte problemy', showing: 'wyświetlono {0} z {1}', runScanHint: 'Uruchom skanowanie, aby zobaczyć osoby, których to dotyczy.', noIssues: 'Brak otwartych problemów.',
+                    pFileMissing: 'Brak pliku na dysku', pFileCorrupt: 'Plik uszkodzony / pusty', pRemoteNotDownloaded: 'Nigdy nie pobrano', pNoImage: 'Nie znaleziono zdjęcia w żadnej internetowej bazie danych', pNoImageNew: 'Jeszcze nie szukano', nextTry: 'Kolejna próba: {0}',
                     singleTitle: 'Napraw pojedynczy tytuł', itemIdLabel: 'Tytuł filmu lub serialu (albo ID / URL)', searchNoMatch: 'Nie znaleziono pasującego filmu ani serialu.', searchSelected: 'Wybrano', typeMovie: 'Film', typeSeries: 'Serial', pickTitle: 'Wybierz tytuł z listy (albo wklej ID / URL).', btnRepairItem: 'Napraw obsadę tego tytułu', invalidId: 'Podaj prawidłowe ID.',
                     settings: 'Ustawienia', optWithoutImage: 'Próbuj także osoby bez zdjęcia (niebieskie kafelki)', optRetryDays: 'Ponów osoby bez zdjęcia po (dniach)',
                     optMaxPeople: 'Maks. naprawionych osób na przebieg (0 = bez limitu)', optDelay: 'Przerwa między pobraniami (ms)', optMinSize: 'Mniejsze pliki uznawane są za uszkodzone (bajty)', btnSave: 'Zapisz',
@@ -358,8 +359,8 @@
                     dockerHint: 'Os caminhos são os do contentor. No anfitrião estão na pasta montada em /config (ou /cache, /metadata), p. ex. /config/metadata/People → <o seu volume config>/metadata/People.',
                     pathPeople: 'Imagens do elenco e equipa (People)', pathPeopleHint: 'Uma subpasta por inicial e, dentro, uma pasta por pessoa com folder.jpg / poster.jpg.',
                     pathMetadata: 'Metadados (pasta principal)', pathProgramData: 'Dados do programa (pasta principal)', pathDatabase: 'Base de dados', pathConfig: 'Configuração', pathPlugins: 'Plugins', pathImageCache: 'Cache de imagens', pathLogs: 'Registos',
-                    openIssues: 'Problemas em aberto', showing: 'a mostrar {0}', runScanHint: 'Inicie uma análise para ver as pessoas afetadas.', noIssues: 'Sem problemas em aberto.',
-                    pFileMissing: 'Ficheiro não existe no disco', pFileCorrupt: 'Ficheiro danificado / vazio', pRemoteNotDownloaded: 'Nunca transferido', pNoImage: 'Nenhuma imagem encontrada nas bases de dados online (próxima tentativa: {0})', pNoImageNew: 'Ainda sem imagem – será procurada nas bases de dados online durante a reparação',
+                    openIssues: 'Problemas em aberto', showing: 'a mostrar {0} de {1}', runScanHint: 'Inicie uma análise para ver as pessoas afetadas.', noIssues: 'Sem problemas em aberto.',
+                    pFileMissing: 'Ficheiro não existe no disco', pFileCorrupt: 'Ficheiro danificado / vazio', pRemoteNotDownloaded: 'Nunca transferido', pNoImage: 'Nenhuma imagem encontrada numa base de dados online', pNoImageNew: 'Ainda não procurado', nextTry: 'Próxima tentativa: {0}',
                     singleTitle: 'Reparar um único título', itemIdLabel: 'Título do filme ou série (ou ID / URL)', searchNoMatch: 'Nenhum filme ou série correspondente.', searchSelected: 'Selecionado', typeMovie: 'Filme', typeSeries: 'Série', pickTitle: 'Escolha um título da lista (ou cole um ID / URL).', btnRepairItem: 'Reparar o elenco deste título', invalidId: 'Introduza um ID válido.',
                     settings: 'Definições', optWithoutImage: 'Tentar também pessoas sem imagem (mosaicos azuis)', optRetryDays: 'Tentar novamente pessoas sem imagem após (dias)',
                     optMaxPeople: 'Máx. de pessoas reparadas por execução (0 = ilimitado)', optDelay: 'Pausa entre transferências (ms)', optMinSize: 'Ficheiros mais pequenos são considerados danificados (bytes)', btnSave: 'Guardar',
@@ -403,7 +404,7 @@
             // Blue entries: explain whether the online databases were already searched without result.
             function problemText(issue) {
                 if (issue.Problem === 'NoImage') {
-                    return issue.LastSearchedUtc ? t('pNoImage', fmtDate(issue.NextSearchUtc)) : t('pNoImageNew');
+                    return issue.LastSearchedUtc ? t('pNoImage') : t('pNoImageNew');
                 }
                 return t('p' + issue.Problem);
             }
@@ -474,13 +475,16 @@
                 $('irCancel').style.display = running ? '' : 'none';
 
                 var issues = s.OpenIssues || [];
+                // "(945)" when everything is listed, otherwise "(300 of 945 shown)"
                 $('irIssueCount').textContent = s.OpenIssuesTotal
-                    ? '(' + n(s.OpenIssuesTotal) + (s.OpenIssuesTotal > issues.length ? ', ' + t('showing', n(issues.length)) : '') + ')'
+                    ? '(' + (s.OpenIssuesTotal > issues.length ? t('showing', n(issues.length), n(s.OpenIssuesTotal)) : n(s.OpenIssuesTotal)) + ')'
                     : '';
                 if (issues.length) {
                     $('irList').innerHTML = '<table style="width:100%;border-collapse:collapse;">' + issues.map(function (i) {
-                        var color = i.Problem === 'NoImage' ? '#64b5f6' : '#e57373';
-                        return '<tr><td>' + esc(i.Name) + '</td><td style="color:' + color + '">' + esc(problemText(i)) + '</td></tr>';
+                        // red = broken image, blue = searched online without result, orange = not searched yet
+                        var color = i.Problem !== 'NoImage' ? '#e57373' : (i.LastSearchedUtc ? '#64b5f6' : '#ffb74d');
+                        var tip = i.Problem === 'NoImage' && i.NextSearchUtc ? ' title="' + esc(t('nextTry', fmtDate(i.NextSearchUtc))) + '"' : '';
+                        return '<tr><td>' + esc(i.Name) + '</td><td class="ir-prob" style="color:' + color + '"' + tip + '>' + esc(problemText(i)) + '</td></tr>';
                     }).join('') + '</table>';
                 } else if (c.State === 'Finished') {
                     $('irList').textContent = t('noIssues');
