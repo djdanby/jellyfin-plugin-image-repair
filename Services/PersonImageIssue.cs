@@ -68,6 +68,12 @@ public sealed class RunStatus
 
     public string? Message { get; set; }
 
+    /// <summary>Translation key for <see cref="Message"/>, used by the settings page.</summary>
+    public string? MessageKey { get; set; }
+
+    /// <summary>Optional value inserted into the translated message (e.g. an error text).</summary>
+    public string? MessageArg { get; set; }
+
     // Scan
     public int PeopleTotal { get; set; }
 

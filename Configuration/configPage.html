@@ -35,82 +35,82 @@
     <div data-role="content">
         <div class="content-primary">
             <h2 class="sectionTitle">Image Repair</h2>
-            <p>Finds actors and crew members whose images are missing or broken (grey tiles in "Cast &amp; Crew") and re-downloads them from your metadata providers.</p>
+            <p data-i18n="intro"></p>
 
             <div class="verticalSection">
                 <div style="display:flex;align-items:center;gap:.75em;flex-wrap:wrap;">
-                    <h3 class="sectionTitle" style="margin:0;">Status</h3>
-                    <span id="irState" class="ir-state">Idle</span>
+                    <h3 class="sectionTitle" style="margin:0;" data-i18n="status"></h3>
+                    <span id="irState" class="ir-state"></span>
                     <span id="irTime" style="opacity:.7;font-size:.9em;"></span>
                 </div>
                 <div class="ir-bar"><div id="irBar"></div></div>
                 <div id="irMessage" style="font-size:.9em;opacity:.85;min-height:1.3em;"></div>
 
                 <div class="ir-grid">
-                    <div class="ir-card"><div class="v" id="vPeople">0</div><div class="l">Images checked</div></div>
-                    <div class="ir-card"><div class="v" id="vTitles">0</div><div class="l">Movies &amp; series checked</div></div>
-                    <div class="ir-card ir-red"><div class="v" id="vBroken">0</div><div class="l">Broken images (grey)</div></div>
-                    <div class="ir-card ir-blue"><div class="v" id="vNoImage">0</div><div class="l">Without image (blue)</div></div>
-                    <div class="ir-card ir-red"><div class="v" id="vTitlesBroken">0</div><div class="l">Titles with broken images</div></div>
-                    <div class="ir-card ir-red"><div class="v" id="vNoCast">0</div><div class="l">Titles without any cast</div></div>
-                    <div class="ir-card ir-green"><div class="v" id="vCast">–</div><div class="l">Cast restored (titles)</div></div>
-                    <div class="ir-card"><div class="v" id="vRepair">0 / 0</div><div class="l">Repaired in this run</div></div>
-                    <div class="ir-card ir-green"><div class="v" id="vFixed">0</div><div class="l">Fixed in this run</div></div>
-                    <div class="ir-card ir-green"><div class="v" id="vAllFixed">0</div><div class="l">Fixed all-time</div></div>
+                    <div class="ir-card"><div class="v" id="vPeople">0</div><div class="l" data-i18n="cardImagesChecked"></div></div>
+                    <div class="ir-card"><div class="v" id="vTitles">0</div><div class="l" data-i18n="cardTitlesChecked"></div></div>
+                    <div class="ir-card ir-red"><div class="v" id="vBroken">0</div><div class="l" data-i18n="cardBroken"></div></div>
+                    <div class="ir-card ir-blue"><div class="v" id="vNoImage">0</div><div class="l" data-i18n="cardNoImage"></div></div>
+                    <div class="ir-card ir-red"><div class="v" id="vTitlesBroken">0</div><div class="l" data-i18n="cardTitlesBroken"></div></div>
+                    <div class="ir-card ir-red"><div class="v" id="vNoCast">0</div><div class="l" data-i18n="cardNoCast"></div></div>
+                    <div class="ir-card ir-green"><div class="v" id="vCast">–</div><div class="l" data-i18n="cardCastRestored"></div></div>
+                    <div class="ir-card"><div class="v" id="vRepair">0 / 0</div><div class="l" data-i18n="cardRepairedRun"></div></div>
+                    <div class="ir-card ir-green"><div class="v" id="vFixed">0</div><div class="l" data-i18n="cardFixedRun"></div></div>
+                    <div class="ir-card ir-green"><div class="v" id="vAllFixed">0</div><div class="l" data-i18n="cardFixedAll"></div></div>
                 </div>
                 <div id="irDetails" style="font-size:.85em;opacity:.7;margin-bottom:1em;"></div>
 
                 <div class="ir-buttons">
-                    <button is="emby-button" type="button" id="irScan" class="raised"><span>Start scan</span></button>
-                    <button is="emby-button" type="button" id="irRepairAll" class="raised button-submit"><span>Scan &amp; repair all</span></button>
-                    <button is="emby-button" type="button" id="irRestoreCast" class="raised"><span>Restore missing cast &amp; images</span></button>
-                    <button is="emby-button" type="button" id="irCancel" class="raised" style="display:none;"><span>Stop</span></button>
+                    <button is="emby-button" type="button" id="irScan" class="raised"><span data-i18n="btnScan"></span></button>
+                    <button is="emby-button" type="button" id="irRepairAll" class="raised button-submit"><span data-i18n="btnRepairAll"></span></button>
+                    <button is="emby-button" type="button" id="irRestoreCast" class="raised"><span data-i18n="btnRestoreCast"></span></button>
+                    <button is="emby-button" type="button" id="irCancel" class="raised" style="display:none;"><span data-i18n="btnStop"></span></button>
                 </div>
             </div>
 
             <div class="verticalSection">
                 <div style="display:flex;align-items:center;gap:.75em;flex-wrap:wrap;">
-                    <h3 class="sectionTitle" style="margin:0;">Storage locations</h3>
+                    <h3 class="sectionTitle" style="margin:0;" data-i18n="storageTitle"></h3>
                     <span id="irEnv" class="ir-state"></span>
                 </div>
                 <div id="irEnvHint" style="font-size:.85em;opacity:.75;margin:.5em 0;"></div>
-                <div id="irPaths" class="ir-paths">Loading…</div>
+                <div id="irPaths" class="ir-paths"></div>
             </div>
 
             <div class="verticalSection">
-                <h3 class="sectionTitle">Open issues <span id="irIssueCount" style="opacity:.6;font-size:.8em;"></span></h3>
-                <div id="irList" class="ir-list" style="max-height:22em;overflow:auto;font-size:90%;">Run a scan to see affected people.</div>
+                <h3 class="sectionTitle"><span data-i18n="openIssues"></span> <span id="irIssueCount" style="opacity:.6;font-size:.8em;"></span></h3>
+                <div id="irList" class="ir-list" style="max-height:22em;overflow:auto;font-size:90%;" data-i18n="runScanHint"></div>
             </div>
 
             <div class="verticalSection">
-                <h3 class="sectionTitle">Repair a single title</h3>
+                <h3 class="sectionTitle" data-i18n="singleTitle"></h3>
                 <div class="inputContainer">
-                    <input is="emby-input" type="text" id="irItemId" label="Item ID or URL of the movie / series page" />
+                    <input is="emby-input" type="text" id="irItemId" data-i18n-label="itemIdLabel" label="Item ID" />
                 </div>
-                <button is="emby-button" type="button" id="irRepairItem" class="raised"><span>Repair cast of this title</span></button>
+                <button is="emby-button" type="button" id="irRepairItem" class="raised"><span data-i18n="btnRepairItem"></span></button>
             </div>
 
             <form id="ImageRepairConfigForm">
-                <h3 class="sectionTitle">Settings</h3>
+                <h3 class="sectionTitle" data-i18n="settings"></h3>
                 <div class="checkboxContainer">
                     <label class="emby-checkbox-label">
                         <input id="IncludePeopleWithoutImage" type="checkbox" is="emby-checkbox" />
-                        <span>Also try people without any image (blue tiles)</span>
+                        <span data-i18n="optWithoutImage"></span>
                     </label>
                 </div>
                 <div class="inputContainer">
-                    <input is="emby-input" type="number" id="RetryWithoutImageAfterDays" min="0" label="Retry people without image after (days)" />
+                    <input is="emby-input" type="number" id="RetryWithoutImageAfterDays" min="0" data-i18n-label="optRetryDays" label="Retry" />
                 </div>
                 <div class="inputContainer">
-                    <input is="emby-input" type="number" id="MaxPeoplePerRun" min="0" label="Max. people repaired per run (0 = unlimited)" />
+                    <input is="emby-input" type="number" id="MaxPeoplePerRun" min="0" data-i18n-label="optMaxPeople" label="Max" />
                 </div>
                 <div class="inputContainer">
-                    <input is="emby-input" type="number" id="DelayBetweenPeopleMs" min="0" label="Delay between downloads (ms)" />
+                    <input is="emby-input" type="number" id="DelayBetweenPeopleMs" min="0" data-i18n-label="optDelay" label="Delay" />
                 </div>
                 <div class="inputContainer">
-                    <input is="emby-input" type="number" id="MinValidFileSizeBytes" min="0" label="Files smaller than this count as broken (bytes)" />
+                    <input is="emby-input" type="number" id="MinValidFileSizeBytes" min="0" data-i18n-label="optMinSize" label="Min size" />
                 </div>
-                <button is="emby-button" type="submit" class="raised button-submit block"><span>Save</span></button>
+                <button is="emby-button" type="submit" class="raised button-submit block"><span data-i18n="btnSave"></span></button>
             </form>
         </div>
     </div>
@@ -120,31 +120,308 @@
             var pluginId = '6f1d2c7a-3b8e-4f5a-9c21-7e4b0d9a1f63';
             var page = document.querySelector('#ImageRepairConfigPage');
             var fields = ['RetryWithoutImageAfterDays', 'MaxPeoplePerRun', 'DelayBetweenPeopleMs', 'MinValidFileSizeBytes'];
-            var labels = {
-                FileMissing: 'File missing on disk',
-                FileCorrupt: 'File broken / empty',
-                RemoteNotDownloaded: 'Never downloaded',
-                NoImage: 'No image at all'
+
+            /* ---------------------------------------------------------------
+             * Translations. The page uses the language selected in Jellyfin
+             * (user settings -> Display -> Language), falls back to English.
+             * {0} / {1} are placeholders.
+             * --------------------------------------------------------------- */
+            var I18N = {
+                en: {
+                    intro: 'Finds actors and crew members whose images are missing or broken (grey tiles in "Cast & Crew") and re-downloads them from your metadata providers.',
+                    status: 'Status',
+                    stIdle: 'Idle', stRestoringCast: 'Restoring cast…', stScanning: 'Scanning…', stRepairing: 'Repairing…', stFinished: 'Finished', stCancelled: 'Cancelled', stFailed: 'Failed',
+                    started: 'started {0}', lastRun: 'last run {0}',
+                    cardImagesChecked: 'Images checked', cardTitlesChecked: 'Movies & series checked', cardBroken: 'Broken images (grey)', cardNoImage: 'Without image (blue)',
+                    cardTitlesBroken: 'Titles with broken cast images', cardNoCast: 'Titles without any cast', cardCastRestored: 'Cast restored (titles)',
+                    cardRepairedRun: 'Repaired in this run', cardFixedRun: 'Fixed in this run', cardFixedAll: 'Fixed all-time',
+                    scope: 'Scope', scopeWhole: 'Whole library', scopeSingle: 'Single title',
+                    dFileMissing: 'File missing', dFileBroken: 'Broken file', dNeverDownloaded: 'Never downloaded', dTitlesMissingImg: 'Titles with people without image',
+                    dStillWithout: 'Still without image', dErrors: 'Errors', dSkipped: 'Skipped (retry later)', dRuns: 'Runs all-time', dCastNotAvailable: 'Cast not available at provider',
+                    btnScan: 'Start scan', btnRepairAll: 'Scan & repair all', btnRestoreCast: 'Restore missing cast & images', btnStop: 'Stop',
+                    confirmRestore: 'Re-download the cast for all movies and series that have none, then repair all cast images?\n\nExisting metadata and posters are kept. This can take a while for large libraries.',
+                    storageTitle: 'Storage locations', notFound: 'not found', copy: 'Copy', copied: 'Copied', pathsFailed: 'Could not load storage locations.',
+                    dockerHint: 'Paths are inside the container. On the host they are below the folder you mounted to /config (or /cache, /metadata), e.g. /config/metadata/People → <your config volume>/metadata/People.',
+                    pathPeople: 'Cast & crew images (People)', pathPeopleHint: 'One sub-folder per first letter, then one folder per person with folder.jpg / poster.jpg.',
+                    pathMetadata: 'Metadata (main folder)', pathProgramData: 'Program data (main folder)', pathDatabase: 'Database', pathConfig: 'Configuration', pathPlugins: 'Plugins', pathImageCache: 'Image cache', pathLogs: 'Logs',
+                    openIssues: 'Open issues', showing: 'showing {0}', runScanHint: 'Run a scan to see affected people.', noIssues: 'No open issues.',
+                    pFileMissing: 'File missing on disk', pFileCorrupt: 'File broken / empty', pRemoteNotDownloaded: 'Never downloaded', pNoImage: 'No image at all',
+                    singleTitle: 'Repair a single title', itemIdLabel: 'Item ID or URL of the movie / series page', btnRepairItem: 'Repair cast of this title', invalidId: 'Please enter a valid item ID.',
+                    settings: 'Settings', optWithoutImage: 'Also try people without any image (blue tiles)', optRetryDays: 'Retry people without image after (days)',
+                    optMaxPeople: 'Max. people repaired per run (0 = unlimited)', optDelay: 'Delay between downloads (ms)', optMinSize: 'Files smaller than this count as broken (bytes)', btnSave: 'Save',
+                    msgLoading: 'Loading people…', msgCheckingImages: 'Checking images…', msgCheckingTitles: 'Checking titles…', msgDownloading: 'Downloading images…',
+                    msgFindingNoCast: 'Looking for titles without cast…', msgRestoringCast: 'Restoring missing cast from metadata providers…',
+                    msgDoneRepair: 'Done: {0} of {1} images repaired.', msgDoneScan: 'Scan done: {0} broken, {1} without image.', msgCastRestored: 'Cast restored for {0} of {1} titles.',
+                    msgCancelled: 'Cancelled.', msgInterrupted: 'Interrupted by server restart.', msgError: 'Error: {0}',
+                    msgScanStarted: 'Scan started…', msgRepairStarted: 'Repair started…', msgCastStarted: 'Cast restore started…', msgStopping: 'Stopping…', msgRepairingTitle: 'Repairing title…',
+                    alreadyRunning: 'Image Repair is already running.', statusFailed: 'Could not load status.'
+                },
+                de: {
+                    intro: 'Findet Schauspieler und Mitwirkende, deren Bilder fehlen oder defekt sind (graue Kacheln unter „Besetzung & Mitwirkende“), und lädt sie von deinen Metadaten-Anbietern neu herunter.',
+                    status: 'Status',
+                    stIdle: 'Bereit', stRestoringCast: 'Stelle Besetzung wieder her…', stScanning: 'Scanne…', stRepairing: 'Repariere…', stFinished: 'Fertig', stCancelled: 'Abgebrochen', stFailed: 'Fehlgeschlagen',
+                    started: 'gestartet {0}', lastRun: 'letzter Lauf {0}',
+                    cardImagesChecked: 'Bilder geprüft', cardTitlesChecked: 'Filme & Serien geprüft', cardBroken: 'Defekte Bilder (grau)', cardNoImage: 'Ohne Bild (blau)',
+                    cardTitlesBroken: 'Titel mit defekten Besetzungsbildern', cardNoCast: 'Titel ganz ohne Besetzung', cardCastRestored: 'Besetzung wiederhergestellt (Titel)',
+                    cardRepairedRun: 'In diesem Lauf bearbeitet', cardFixedRun: 'In diesem Lauf repariert', cardFixedAll: 'Insgesamt repariert',
+                    scope: 'Umfang', scopeWhole: 'Gesamte Bibliothek', scopeSingle: 'Einzelner Titel',
+                    dFileMissing: 'Datei fehlt', dFileBroken: 'Datei defekt', dNeverDownloaded: 'Nie heruntergeladen', dTitlesMissingImg: 'Titel mit Personen ohne Bild',
+                    dStillWithout: 'Weiterhin ohne Bild', dErrors: 'Fehler', dSkipped: 'Übersprungen (später erneut)', dRuns: 'Läufe insgesamt', dCastNotAvailable: 'Besetzung beim Anbieter nicht verfügbar',
+                    btnScan: 'Scan starten', btnRepairAll: 'Alles scannen & reparieren', btnRestoreCast: 'Fehlende Besetzung & Bilder wiederherstellen', btnStop: 'Stopp',
+                    confirmRestore: 'Besetzung für alle Filme und Serien ohne Besetzung neu laden und danach alle Besetzungsbilder reparieren?\n\nVorhandene Metadaten und Poster bleiben erhalten. Bei großen Bibliotheken kann das eine Weile dauern.',
+                    storageTitle: 'Speicherorte', notFound: 'nicht gefunden', copy: 'Kopieren', copied: 'Kopiert', pathsFailed: 'Speicherorte konnten nicht geladen werden.',
+                    dockerHint: 'Die Pfade gelten innerhalb des Containers. Auf dem Host liegen sie unter dem Ordner, den du nach /config (bzw. /cache, /metadata) eingebunden hast, z. B. /config/metadata/People → <dein Config-Volume>/metadata/People.',
+                    pathPeople: 'Bilder von Besetzung & Mitwirkenden (People)', pathPeopleHint: 'Ein Unterordner pro Anfangsbuchstabe, darin ein Ordner pro Person mit folder.jpg / poster.jpg.',
+                    pathMetadata: 'Metadaten (Hauptordner)', pathProgramData: 'Programmdaten (Hauptordner)', pathDatabase: 'Datenbank', pathConfig: 'Konfiguration', pathPlugins: 'Plugins', pathImageCache: 'Bild-Cache', pathLogs: 'Protokolle',
+                    openIssues: 'Offene Probleme', showing: '{0} angezeigt', runScanHint: 'Starte einen Scan, um betroffene Personen zu sehen.', noIssues: 'Keine offenen Probleme.',
+                    pFileMissing: 'Datei fehlt auf der Festplatte', pFileCorrupt: 'Datei defekt / leer', pRemoteNotDownloaded: 'Nie heruntergeladen', pNoImage: 'Gar kein Bild',
+                    singleTitle: 'Einzelnen Titel reparieren', itemIdLabel: 'Item-ID oder URL der Film-/Serienseite', btnRepairItem: 'Besetzung dieses Titels reparieren', invalidId: 'Bitte eine gültige Item-ID eingeben.',
+                    settings: 'Einstellungen', optWithoutImage: 'Auch Personen ganz ohne Bild versuchen (blaue Kacheln)', optRetryDays: 'Personen ohne Bild erneut versuchen nach (Tagen)',
+                    optMaxPeople: 'Max. reparierte Personen pro Lauf (0 = unbegrenzt)', optDelay: 'Pause zwischen Downloads (ms)', optMinSize: 'Dateien kleiner als dieser Wert gelten als defekt (Bytes)', btnSave: 'Speichern',
+                    msgLoading: 'Lade Personen…', msgCheckingImages: 'Prüfe Bilder…', msgCheckingTitles: 'Prüfe Titel…', msgDownloading: 'Lade Bilder herunter…',
+                    msgFindingNoCast: 'Suche Titel ohne Besetzung…', msgRestoringCast: 'Stelle fehlende Besetzung von den Metadaten-Anbietern wieder her…',
+                    msgDoneRepair: 'Fertig: {0} von {1} Bildern repariert.', msgDoneScan: 'Scan fertig: {0} defekt, {1} ohne Bild.', msgCastRestored: 'Besetzung für {0} von {1} Titeln wiederhergestellt.',
+                    msgCancelled: 'Abgebrochen.', msgInterrupted: 'Durch Neustart des Servers unterbrochen.', msgError: 'Fehler: {0}',
+                    msgScanStarted: 'Scan gestartet…', msgRepairStarted: 'Reparatur gestartet…', msgCastStarted: 'Wiederherstellung der Besetzung gestartet…', msgStopping: 'Wird gestoppt…', msgRepairingTitle: 'Repariere Titel…',
+                    alreadyRunning: 'Image Repair läuft bereits.', statusFailed: 'Status konnte nicht geladen werden.'
+                },
+                fr: {
+                    intro: 'Trouve les acteurs et membres de l’équipe dont les images sont manquantes ou endommagées (vignettes grises dans « Distribution et équipe ») et les télécharge à nouveau depuis vos fournisseurs de métadonnées.',
+                    status: 'État',
+                    stIdle: 'Inactif', stRestoringCast: 'Restauration de la distribution…', stScanning: 'Analyse…', stRepairing: 'Réparation…', stFinished: 'Terminé', stCancelled: 'Annulé', stFailed: 'Échec',
+                    started: 'démarré {0}', lastRun: 'dernière exécution {0}',
+                    cardImagesChecked: 'Images vérifiées', cardTitlesChecked: 'Films et séries vérifiés', cardBroken: 'Images endommagées (grises)', cardNoImage: 'Sans image (bleues)',
+                    cardTitlesBroken: 'Titres avec images de distribution endommagées', cardNoCast: 'Titres sans distribution', cardCastRestored: 'Distribution restaurée (titres)',
+                    cardRepairedRun: 'Traitées dans cette exécution', cardFixedRun: 'Réparées dans cette exécution', cardFixedAll: 'Réparées au total',
+                    scope: 'Portée', scopeWhole: 'Toute la médiathèque', scopeSingle: 'Titre unique',
+                    dFileMissing: 'Fichier manquant', dFileBroken: 'Fichier endommagé', dNeverDownloaded: 'Jamais téléchargé', dTitlesMissingImg: 'Titres avec personnes sans image',
+                    dStillWithout: 'Toujours sans image', dErrors: 'Erreurs', dSkipped: 'Ignorés (réessai plus tard)', dRuns: 'Exécutions au total', dCastNotAvailable: 'Distribution indisponible chez le fournisseur',
+                    btnScan: 'Lancer l’analyse', btnRepairAll: 'Tout analyser et réparer', btnRestoreCast: 'Restaurer la distribution et les images', btnStop: 'Arrêter',
+                    confirmRestore: 'Télécharger à nouveau la distribution de tous les films et séries qui n’en ont pas, puis réparer toutes les images de la distribution ?\n\nLes métadonnées et affiches existantes sont conservées. Cela peut prendre du temps pour les grandes médiathèques.',
+                    storageTitle: 'Emplacements de stockage', notFound: 'introuvable', copy: 'Copier', copied: 'Copié', pathsFailed: 'Impossible de charger les emplacements de stockage.',
+                    dockerHint: 'Les chemins sont ceux du conteneur. Sur l’hôte, ils se trouvent sous le dossier monté sur /config (ou /cache, /metadata), p. ex. /config/metadata/People → <votre volume config>/metadata/People.',
+                    pathPeople: 'Images de la distribution (People)', pathPeopleHint: 'Un sous-dossier par initiale, puis un dossier par personne avec folder.jpg / poster.jpg.',
+                    pathMetadata: 'Métadonnées (dossier principal)', pathProgramData: 'Données du programme (dossier principal)', pathDatabase: 'Base de données', pathConfig: 'Configuration', pathPlugins: 'Extensions', pathImageCache: 'Cache d’images', pathLogs: 'Journaux',
+                    openIssues: 'Problèmes en cours', showing: '{0} affichés', runScanHint: 'Lancez une analyse pour voir les personnes concernées.', noIssues: 'Aucun problème en cours.',
+                    pFileMissing: 'Fichier absent du disque', pFileCorrupt: 'Fichier endommagé / vide', pRemoteNotDownloaded: 'Jamais téléchargé', pNoImage: 'Aucune image',
+                    singleTitle: 'Réparer un seul titre', itemIdLabel: 'ID ou URL de la page du film / de la série', btnRepairItem: 'Réparer la distribution de ce titre', invalidId: 'Veuillez saisir un ID valide.',
+                    settings: 'Paramètres', optWithoutImage: 'Essayer aussi les personnes sans image (vignettes bleues)', optRetryDays: 'Réessayer les personnes sans image après (jours)',
+                    optMaxPeople: 'Nombre max. de personnes réparées par exécution (0 = illimité)', optDelay: 'Pause entre les téléchargements (ms)', optMinSize: 'Fichiers plus petits considérés comme endommagés (octets)', btnSave: 'Enregistrer',
+                    msgLoading: 'Chargement des personnes…', msgCheckingImages: 'Vérification des images…', msgCheckingTitles: 'Vérification des titres…', msgDownloading: 'Téléchargement des images…',
+                    msgFindingNoCast: 'Recherche des titres sans distribution…', msgRestoringCast: 'Restauration de la distribution depuis les fournisseurs de métadonnées…',
+                    msgDoneRepair: 'Terminé : {0} images sur {1} réparées.', msgDoneScan: 'Analyse terminée : {0} endommagées, {1} sans image.', msgCastRestored: 'Distribution restaurée pour {0} titres sur {1}.',
+                    msgCancelled: 'Annulé.', msgInterrupted: 'Interrompu par le redémarrage du serveur.', msgError: 'Erreur : {0}',
+                    msgScanStarted: 'Analyse démarrée…', msgRepairStarted: 'Réparation démarrée…', msgCastStarted: 'Restauration de la distribution démarrée…', msgStopping: 'Arrêt en cours…', msgRepairingTitle: 'Réparation du titre…',
+                    alreadyRunning: 'Image Repair est déjà en cours.', statusFailed: 'Impossible de charger l’état.'
+                },
+                es: {
+                    intro: 'Busca actores y miembros del equipo cuyas imágenes faltan o están dañadas (mosaicos grises en «Reparto y equipo») y las vuelve a descargar de tus proveedores de metadatos.',
+                    status: 'Estado',
+                    stIdle: 'Inactivo', stRestoringCast: 'Restaurando reparto…', stScanning: 'Analizando…', stRepairing: 'Reparando…', stFinished: 'Terminado', stCancelled: 'Cancelado', stFailed: 'Error',
+                    started: 'iniciado {0}', lastRun: 'última ejecución {0}',
+                    cardImagesChecked: 'Imágenes comprobadas', cardTitlesChecked: 'Películas y series comprobadas', cardBroken: 'Imágenes dañadas (grises)', cardNoImage: 'Sin imagen (azules)',
+                    cardTitlesBroken: 'Títulos con imágenes de reparto dañadas', cardNoCast: 'Títulos sin reparto', cardCastRestored: 'Reparto restaurado (títulos)',
+                    cardRepairedRun: 'Procesadas en esta ejecución', cardFixedRun: 'Reparadas en esta ejecución', cardFixedAll: 'Reparadas en total',
+                    scope: 'Alcance', scopeWhole: 'Toda la biblioteca', scopeSingle: 'Un solo título',
+                    dFileMissing: 'Archivo faltante', dFileBroken: 'Archivo dañado', dNeverDownloaded: 'Nunca descargado', dTitlesMissingImg: 'Títulos con personas sin imagen',
+                    dStillWithout: 'Aún sin imagen', dErrors: 'Errores', dSkipped: 'Omitidos (reintentar más tarde)', dRuns: 'Ejecuciones en total', dCastNotAvailable: 'Reparto no disponible en el proveedor',
+                    btnScan: 'Iniciar análisis', btnRepairAll: 'Analizar y reparar todo', btnRestoreCast: 'Restaurar reparto e imágenes faltantes', btnStop: 'Detener',
+                    confirmRestore: '¿Volver a descargar el reparto de todas las películas y series que no lo tienen y después reparar todas las imágenes del reparto?\n\nLos metadatos y pósteres existentes se conservan. En bibliotecas grandes puede tardar un rato.',
+                    storageTitle: 'Ubicaciones de almacenamiento', notFound: 'no encontrado', copy: 'Copiar', copied: 'Copiado', pathsFailed: 'No se pudieron cargar las ubicaciones.',
+                    dockerHint: 'Las rutas son las del contenedor. En el host están bajo la carpeta montada en /config (o /cache, /metadata), p. ej. /config/metadata/People → <tu volumen config>/metadata/People.',
+                    pathPeople: 'Imágenes del reparto (People)', pathPeopleHint: 'Una subcarpeta por inicial y dentro una carpeta por persona con folder.jpg / poster.jpg.',
+                    pathMetadata: 'Metadatos (carpeta principal)', pathProgramData: 'Datos del programa (carpeta principal)', pathDatabase: 'Base de datos', pathConfig: 'Configuración', pathPlugins: 'Complementos', pathImageCache: 'Caché de imágenes', pathLogs: 'Registros',
+                    openIssues: 'Problemas pendientes', showing: 'mostrando {0}', runScanHint: 'Inicia un análisis para ver las personas afectadas.', noIssues: 'No hay problemas pendientes.',
+                    pFileMissing: 'Archivo no está en el disco', pFileCorrupt: 'Archivo dañado / vacío', pRemoteNotDownloaded: 'Nunca descargado', pNoImage: 'Ninguna imagen',
+                    singleTitle: 'Reparar un solo título', itemIdLabel: 'ID o URL de la página de la película / serie', btnRepairItem: 'Reparar el reparto de este título', invalidId: 'Introduce un ID válido.',
+                    settings: 'Ajustes', optWithoutImage: 'Probar también personas sin imagen (mosaicos azules)', optRetryDays: 'Reintentar personas sin imagen después de (días)',
+                    optMaxPeople: 'Máx. personas reparadas por ejecución (0 = sin límite)', optDelay: 'Pausa entre descargas (ms)', optMinSize: 'Archivos más pequeños se consideran dañados (bytes)', btnSave: 'Guardar',
+                    msgLoading: 'Cargando personas…', msgCheckingImages: 'Comprobando imágenes…', msgCheckingTitles: 'Comprobando títulos…', msgDownloading: 'Descargando imágenes…',
+                    msgFindingNoCast: 'Buscando títulos sin reparto…', msgRestoringCast: 'Restaurando el reparto desde los proveedores de metadatos…',
+                    msgDoneRepair: 'Terminado: {0} de {1} imágenes reparadas.', msgDoneScan: 'Análisis terminado: {0} dañadas, {1} sin imagen.', msgCastRestored: 'Reparto restaurado en {0} de {1} títulos.',
+                    msgCancelled: 'Cancelado.', msgInterrupted: 'Interrumpido por el reinicio del servidor.', msgError: 'Error: {0}',
+                    msgScanStarted: 'Análisis iniciado…', msgRepairStarted: 'Reparación iniciada…', msgCastStarted: 'Restauración del reparto iniciada…', msgStopping: 'Deteniendo…', msgRepairingTitle: 'Reparando título…',
+                    alreadyRunning: 'Image Repair ya se está ejecutando.', statusFailed: 'No se pudo cargar el estado.'
+                },
+                it: {
+                    intro: 'Trova attori e membri della troupe le cui immagini mancano o sono danneggiate (riquadri grigi in «Cast e troupe») e le scarica di nuovo dai tuoi fornitori di metadati.',
+                    status: 'Stato',
+                    stIdle: 'Inattivo', stRestoringCast: 'Ripristino del cast…', stScanning: 'Scansione…', stRepairing: 'Riparazione…', stFinished: 'Completato', stCancelled: 'Annullato', stFailed: 'Non riuscito',
+                    started: 'avviato {0}', lastRun: 'ultima esecuzione {0}',
+                    cardImagesChecked: 'Immagini controllate', cardTitlesChecked: 'Film e serie controllati', cardBroken: 'Immagini danneggiate (grigie)', cardNoImage: 'Senza immagine (blu)',
+                    cardTitlesBroken: 'Titoli con immagini del cast danneggiate', cardNoCast: 'Titoli senza cast', cardCastRestored: 'Cast ripristinato (titoli)',
+                    cardRepairedRun: 'Elaborate in questa esecuzione', cardFixedRun: 'Riparate in questa esecuzione', cardFixedAll: 'Riparate in totale',
+                    scope: 'Ambito', scopeWhole: 'Intera libreria', scopeSingle: 'Singolo titolo',
+                    dFileMissing: 'File mancante', dFileBroken: 'File danneggiato', dNeverDownloaded: 'Mai scaricato', dTitlesMissingImg: 'Titoli con persone senza immagine',
+                    dStillWithout: 'Ancora senza immagine', dErrors: 'Errori', dSkipped: 'Saltati (riprova più tardi)', dRuns: 'Esecuzioni totali', dCastNotAvailable: 'Cast non disponibile presso il fornitore',
+                    btnScan: 'Avvia scansione', btnRepairAll: 'Scansiona e ripara tutto', btnRestoreCast: 'Ripristina cast e immagini mancanti', btnStop: 'Ferma',
+                    confirmRestore: 'Scaricare di nuovo il cast di tutti i film e le serie che non ne hanno e poi riparare tutte le immagini del cast?\n\nMetadati e locandine esistenti vengono mantenuti. Per librerie grandi può richiedere un po’ di tempo.',
+                    storageTitle: 'Percorsi di archiviazione', notFound: 'non trovato', copy: 'Copia', copied: 'Copiato', pathsFailed: 'Impossibile caricare i percorsi.',
+                    dockerHint: 'I percorsi sono quelli del container. Sull’host si trovano sotto la cartella montata su /config (o /cache, /metadata), ad es. /config/metadata/People → <il tuo volume config>/metadata/People.',
+                    pathPeople: 'Immagini del cast (People)', pathPeopleHint: 'Una sottocartella per iniziale, poi una cartella per persona con folder.jpg / poster.jpg.',
+                    pathMetadata: 'Metadati (cartella principale)', pathProgramData: 'Dati del programma (cartella principale)', pathDatabase: 'Database', pathConfig: 'Configurazione', pathPlugins: 'Plugin', pathImageCache: 'Cache immagini', pathLogs: 'Log',
+                    openIssues: 'Problemi aperti', showing: '{0} mostrati', runScanHint: 'Avvia una scansione per vedere le persone interessate.', noIssues: 'Nessun problema aperto.',
+                    pFileMissing: 'File assente sul disco', pFileCorrupt: 'File danneggiato / vuoto', pRemoteNotDownloaded: 'Mai scaricato', pNoImage: 'Nessuna immagine',
+                    singleTitle: 'Ripara un singolo titolo', itemIdLabel: 'ID o URL della pagina del film / della serie', btnRepairItem: 'Ripara il cast di questo titolo', invalidId: 'Inserisci un ID valido.',
+                    settings: 'Impostazioni', optWithoutImage: 'Prova anche le persone senza immagine (riquadri blu)', optRetryDays: 'Riprova le persone senza immagine dopo (giorni)',
+                    optMaxPeople: 'Max. persone riparate per esecuzione (0 = illimitato)', optDelay: 'Pausa tra i download (ms)', optMinSize: 'File più piccoli considerati danneggiati (byte)', btnSave: 'Salva',
+                    msgLoading: 'Caricamento persone…', msgCheckingImages: 'Controllo immagini…', msgCheckingTitles: 'Controllo titoli…', msgDownloading: 'Download immagini…',
+                    msgFindingNoCast: 'Ricerca titoli senza cast…', msgRestoringCast: 'Ripristino del cast dai fornitori di metadati…',
+                    msgDoneRepair: 'Completato: {0} di {1} immagini riparate.', msgDoneScan: 'Scansione completata: {0} danneggiate, {1} senza immagine.', msgCastRestored: 'Cast ripristinato per {0} di {1} titoli.',
+                    msgCancelled: 'Annullato.', msgInterrupted: 'Interrotto dal riavvio del server.', msgError: 'Errore: {0}',
+                    msgScanStarted: 'Scansione avviata…', msgRepairStarted: 'Riparazione avviata…', msgCastStarted: 'Ripristino del cast avviato…', msgStopping: 'Arresto in corso…', msgRepairingTitle: 'Riparazione del titolo…',
+                    alreadyRunning: 'Image Repair è già in esecuzione.', statusFailed: 'Impossibile caricare lo stato.'
+                },
+                nl: {
+                    intro: 'Zoekt acteurs en crewleden waarvan de afbeeldingen ontbreken of beschadigd zijn (grijze tegels bij „Cast & crew”) en downloadt ze opnieuw van je metadataleveranciers.',
+                    status: 'Status',
+                    stIdle: 'Inactief', stRestoringCast: 'Cast herstellen…', stScanning: 'Scannen…', stRepairing: 'Herstellen…', stFinished: 'Voltooid', stCancelled: 'Geannuleerd', stFailed: 'Mislukt',
+                    started: 'gestart {0}', lastRun: 'laatste run {0}',
+                    cardImagesChecked: 'Afbeeldingen gecontroleerd', cardTitlesChecked: 'Films & series gecontroleerd', cardBroken: 'Beschadigde afbeeldingen (grijs)', cardNoImage: 'Zonder afbeelding (blauw)',
+                    cardTitlesBroken: 'Titels met beschadigde castafbeeldingen', cardNoCast: 'Titels zonder cast', cardCastRestored: 'Cast hersteld (titels)',
+                    cardRepairedRun: 'Verwerkt in deze run', cardFixedRun: 'Hersteld in deze run', cardFixedAll: 'Totaal hersteld',
+                    scope: 'Bereik', scopeWhole: 'Hele bibliotheek', scopeSingle: 'Eén titel',
+                    dFileMissing: 'Bestand ontbreekt', dFileBroken: 'Bestand beschadigd', dNeverDownloaded: 'Nooit gedownload', dTitlesMissingImg: 'Titels met personen zonder afbeelding',
+                    dStillWithout: 'Nog steeds zonder afbeelding', dErrors: 'Fouten', dSkipped: 'Overgeslagen (later opnieuw)', dRuns: 'Totaal aantal runs', dCastNotAvailable: 'Cast niet beschikbaar bij leverancier',
+                    btnScan: 'Scan starten', btnRepairAll: 'Alles scannen & herstellen', btnRestoreCast: 'Ontbrekende cast & afbeeldingen herstellen', btnStop: 'Stoppen',
+                    confirmRestore: 'De cast van alle films en series zonder cast opnieuw downloaden en daarna alle castafbeeldingen herstellen?\n\nBestaande metadata en posters blijven behouden. Bij grote bibliotheken kan dit even duren.',
+                    storageTitle: 'Opslaglocaties', notFound: 'niet gevonden', copy: 'Kopiëren', copied: 'Gekopieerd', pathsFailed: 'Opslaglocaties konden niet worden geladen.',
+                    dockerHint: 'De paden gelden binnen de container. Op de host staan ze onder de map die je aan /config (of /cache, /metadata) hebt gekoppeld, bijv. /config/metadata/People → <je config-volume>/metadata/People.',
+                    pathPeople: 'Afbeeldingen van cast & crew (People)', pathPeopleHint: 'Eén submap per beginletter, daarin één map per persoon met folder.jpg / poster.jpg.',
+                    pathMetadata: 'Metadata (hoofdmap)', pathProgramData: 'Programmagegevens (hoofdmap)', pathDatabase: 'Database', pathConfig: 'Configuratie', pathPlugins: 'Plug-ins', pathImageCache: 'Afbeeldingscache', pathLogs: 'Logboeken',
+                    openIssues: 'Openstaande problemen', showing: '{0} weergegeven', runScanHint: 'Start een scan om de betreffende personen te zien.', noIssues: 'Geen openstaande problemen.',
+                    pFileMissing: 'Bestand ontbreekt op schijf', pFileCorrupt: 'Bestand beschadigd / leeg', pRemoteNotDownloaded: 'Nooit gedownload', pNoImage: 'Helemaal geen afbeelding',
+                    singleTitle: 'Eén titel herstellen', itemIdLabel: 'Item-ID of URL van de film-/seriepagina', btnRepairItem: 'Cast van deze titel herstellen', invalidId: 'Voer een geldige item-ID in.',
+                    settings: 'Instellingen', optWithoutImage: 'Ook personen zonder afbeelding proberen (blauwe tegels)', optRetryDays: 'Personen zonder afbeelding opnieuw proberen na (dagen)',
+                    optMaxPeople: 'Max. herstelde personen per run (0 = onbeperkt)', optDelay: 'Pauze tussen downloads (ms)', optMinSize: 'Kleinere bestanden gelden als beschadigd (bytes)', btnSave: 'Opslaan',
+                    msgLoading: 'Personen laden…', msgCheckingImages: 'Afbeeldingen controleren…', msgCheckingTitles: 'Titels controleren…', msgDownloading: 'Afbeeldingen downloaden…',
+                    msgFindingNoCast: 'Titels zonder cast zoeken…', msgRestoringCast: 'Ontbrekende cast herstellen via metadataleveranciers…',
+                    msgDoneRepair: 'Klaar: {0} van {1} afbeeldingen hersteld.', msgDoneScan: 'Scan klaar: {0} beschadigd, {1} zonder afbeelding.', msgCastRestored: 'Cast hersteld voor {0} van {1} titels.',
+                    msgCancelled: 'Geannuleerd.', msgInterrupted: 'Onderbroken door herstart van de server.', msgError: 'Fout: {0}',
+                    msgScanStarted: 'Scan gestart…', msgRepairStarted: 'Herstel gestart…', msgCastStarted: 'Castherstel gestart…', msgStopping: 'Bezig met stoppen…', msgRepairingTitle: 'Titel herstellen…',
+                    alreadyRunning: 'Image Repair is al actief.', statusFailed: 'Status kon niet worden geladen.'
+                },
+                pl: {
+                    intro: 'Wyszukuje aktorów i członków ekipy, których zdjęć brakuje lub są uszkodzone (szare kafelki w „Obsada i ekipa”), i pobiera je ponownie od dostawców metadanych.',
+                    status: 'Stan',
+                    stIdle: 'Bezczynny', stRestoringCast: 'Przywracanie obsady…', stScanning: 'Skanowanie…', stRepairing: 'Naprawianie…', stFinished: 'Zakończono', stCancelled: 'Anulowano', stFailed: 'Niepowodzenie',
+                    started: 'uruchomiono {0}', lastRun: 'ostatnie uruchomienie {0}',
+                    cardImagesChecked: 'Sprawdzone zdjęcia', cardTitlesChecked: 'Sprawdzone filmy i seriale', cardBroken: 'Uszkodzone zdjęcia (szare)', cardNoImage: 'Bez zdjęcia (niebieskie)',
+                    cardTitlesBroken: 'Tytuły z uszkodzonymi zdjęciami obsady', cardNoCast: 'Tytuły bez obsady', cardCastRestored: 'Przywrócona obsada (tytuły)',
+                    cardRepairedRun: 'Przetworzone w tym przebiegu', cardFixedRun: 'Naprawione w tym przebiegu', cardFixedAll: 'Naprawione łącznie',
+                    scope: 'Zakres', scopeWhole: 'Cała biblioteka', scopeSingle: 'Pojedynczy tytuł',
+                    dFileMissing: 'Brak pliku', dFileBroken: 'Uszkodzony plik', dNeverDownloaded: 'Nigdy nie pobrano', dTitlesMissingImg: 'Tytuły z osobami bez zdjęcia',
+                    dStillWithout: 'Nadal bez zdjęcia', dErrors: 'Błędy', dSkipped: 'Pominięte (ponów później)', dRuns: 'Przebiegi łącznie', dCastNotAvailable: 'Obsada niedostępna u dostawcy',
+                    btnScan: 'Rozpocznij skanowanie', btnRepairAll: 'Skanuj i napraw wszystko', btnRestoreCast: 'Przywróć brakującą obsadę i zdjęcia', btnStop: 'Zatrzymaj',
+                    confirmRestore: 'Ponownie pobrać obsadę wszystkich filmów i seriali, które jej nie mają, a następnie naprawić wszystkie zdjęcia obsady?\n\nIstniejące metadane i plakaty zostaną zachowane. W dużych bibliotekach może to chwilę potrwać.',
+                    storageTitle: 'Lokalizacje danych', notFound: 'nie znaleziono', copy: 'Kopiuj', copied: 'Skopiowano', pathsFailed: 'Nie udało się wczytać lokalizacji.',
+                    dockerHint: 'Ścieżki dotyczą wnętrza kontenera. Na hoście znajdują się w folderze zamontowanym jako /config (lub /cache, /metadata), np. /config/metadata/People → <twój wolumen config>/metadata/People.',
+                    pathPeople: 'Zdjęcia obsady i ekipy (People)', pathPeopleHint: 'Jeden podfolder na pierwszą literę, w nim folder dla każdej osoby z folder.jpg / poster.jpg.',
+                    pathMetadata: 'Metadane (folder główny)', pathProgramData: 'Dane programu (folder główny)', pathDatabase: 'Baza danych', pathConfig: 'Konfiguracja', pathPlugins: 'Wtyczki', pathImageCache: 'Pamięć podręczna obrazów', pathLogs: 'Dzienniki',
+                    openIssues: 'Otwarte problemy', showing: 'wyświetlono {0}', runScanHint: 'Uruchom skanowanie, aby zobaczyć osoby, których to dotyczy.', noIssues: 'Brak otwartych problemów.',
+                    pFileMissing: 'Brak pliku na dysku', pFileCorrupt: 'Plik uszkodzony / pusty', pRemoteNotDownloaded: 'Nigdy nie pobrano', pNoImage: 'Brak jakiegokolwiek zdjęcia',
+                    singleTitle: 'Napraw pojedynczy tytuł', itemIdLabel: 'ID lub URL strony filmu / serialu', btnRepairItem: 'Napraw obsadę tego tytułu', invalidId: 'Podaj prawidłowe ID.',
+                    settings: 'Ustawienia', optWithoutImage: 'Próbuj także osoby bez zdjęcia (niebieskie kafelki)', optRetryDays: 'Ponów osoby bez zdjęcia po (dniach)',
+                    optMaxPeople: 'Maks. naprawionych osób na przebieg (0 = bez limitu)', optDelay: 'Przerwa między pobraniami (ms)', optMinSize: 'Mniejsze pliki uznawane są za uszkodzone (bajty)', btnSave: 'Zapisz',
+                    msgLoading: 'Wczytywanie osób…', msgCheckingImages: 'Sprawdzanie zdjęć…', msgCheckingTitles: 'Sprawdzanie tytułów…', msgDownloading: 'Pobieranie zdjęć…',
+                    msgFindingNoCast: 'Wyszukiwanie tytułów bez obsady…', msgRestoringCast: 'Przywracanie obsady od dostawców metadanych…',
+                    msgDoneRepair: 'Gotowe: naprawiono {0} z {1} zdjęć.', msgDoneScan: 'Skanowanie zakończone: {0} uszkodzonych, {1} bez zdjęcia.', msgCastRestored: 'Przywrócono obsadę dla {0} z {1} tytułów.',
+                    msgCancelled: 'Anulowano.', msgInterrupted: 'Przerwano przez ponowne uruchomienie serwera.', msgError: 'Błąd: {0}',
+                    msgScanStarted: 'Rozpoczęto skanowanie…', msgRepairStarted: 'Rozpoczęto naprawę…', msgCastStarted: 'Rozpoczęto przywracanie obsady…', msgStopping: 'Zatrzymywanie…', msgRepairingTitle: 'Naprawianie tytułu…',
+                    alreadyRunning: 'Image Repair już działa.', statusFailed: 'Nie udało się wczytać stanu.'
+                },
+                pt: {
+                    intro: 'Encontra atores e membros da equipa cujas imagens estão em falta ou danificadas (mosaicos cinzentos em «Elenco e equipa») e transfere-as novamente dos seus fornecedores de metadados.',
+                    status: 'Estado',
+                    stIdle: 'Inativo', stRestoringCast: 'A restaurar elenco…', stScanning: 'A analisar…', stRepairing: 'A reparar…', stFinished: 'Concluído', stCancelled: 'Cancelado', stFailed: 'Falhou',
+                    started: 'iniciado {0}', lastRun: 'última execução {0}',
+                    cardImagesChecked: 'Imagens verificadas', cardTitlesChecked: 'Filmes e séries verificados', cardBroken: 'Imagens danificadas (cinzentas)', cardNoImage: 'Sem imagem (azuis)',
+                    cardTitlesBroken: 'Títulos com imagens do elenco danificadas', cardNoCast: 'Títulos sem elenco', cardCastRestored: 'Elenco restaurado (títulos)',
+                    cardRepairedRun: 'Processadas nesta execução', cardFixedRun: 'Reparadas nesta execução', cardFixedAll: 'Reparadas no total',
+                    scope: 'Âmbito', scopeWhole: 'Biblioteca inteira', scopeSingle: 'Título único',
+                    dFileMissing: 'Ficheiro em falta', dFileBroken: 'Ficheiro danificado', dNeverDownloaded: 'Nunca transferido', dTitlesMissingImg: 'Títulos com pessoas sem imagem',
+                    dStillWithout: 'Ainda sem imagem', dErrors: 'Erros', dSkipped: 'Ignorados (tentar mais tarde)', dRuns: 'Execuções no total', dCastNotAvailable: 'Elenco indisponível no fornecedor',
+                    btnScan: 'Iniciar análise', btnRepairAll: 'Analisar e reparar tudo', btnRestoreCast: 'Restaurar elenco e imagens em falta', btnStop: 'Parar',
+                    confirmRestore: 'Transferir novamente o elenco de todos os filmes e séries que não o têm e depois reparar todas as imagens do elenco?\n\nOs metadados e cartazes existentes são mantidos. Em bibliotecas grandes pode demorar algum tempo.',
+                    storageTitle: 'Locais de armazenamento', notFound: 'não encontrado', copy: 'Copiar', copied: 'Copiado', pathsFailed: 'Não foi possível carregar os locais.',
+                    dockerHint: 'Os caminhos são os do contentor. No anfitrião estão na pasta montada em /config (ou /cache, /metadata), p. ex. /config/metadata/People → <o seu volume config>/metadata/People.',
+                    pathPeople: 'Imagens do elenco e equipa (People)', pathPeopleHint: 'Uma subpasta por inicial e, dentro, uma pasta por pessoa com folder.jpg / poster.jpg.',
+                    pathMetadata: 'Metadados (pasta principal)', pathProgramData: 'Dados do programa (pasta principal)', pathDatabase: 'Base de dados', pathConfig: 'Configuração', pathPlugins: 'Plugins', pathImageCache: 'Cache de imagens', pathLogs: 'Registos',
+                    openIssues: 'Problemas em aberto', showing: 'a mostrar {0}', runScanHint: 'Inicie uma análise para ver as pessoas afetadas.', noIssues: 'Sem problemas em aberto.',
+                    pFileMissing: 'Ficheiro não existe no disco', pFileCorrupt: 'Ficheiro danificado / vazio', pRemoteNotDownloaded: 'Nunca transferido', pNoImage: 'Nenhuma imagem',
+                    singleTitle: 'Reparar um único título', itemIdLabel: 'ID ou URL da página do filme / série', btnRepairItem: 'Reparar o elenco deste título', invalidId: 'Introduza um ID válido.',
+                    settings: 'Definições', optWithoutImage: 'Tentar também pessoas sem imagem (mosaicos azuis)', optRetryDays: 'Tentar novamente pessoas sem imagem após (dias)',
+                    optMaxPeople: 'Máx. de pessoas reparadas por execução (0 = ilimitado)', optDelay: 'Pausa entre transferências (ms)', optMinSize: 'Ficheiros mais pequenos são considerados danificados (bytes)', btnSave: 'Guardar',
+                    msgLoading: 'A carregar pessoas…', msgCheckingImages: 'A verificar imagens…', msgCheckingTitles: 'A verificar títulos…', msgDownloading: 'A transferir imagens…',
+                    msgFindingNoCast: 'A procurar títulos sem elenco…', msgRestoringCast: 'A restaurar o elenco a partir dos fornecedores de metadados…',
+                    msgDoneRepair: 'Concluído: {0} de {1} imagens reparadas.', msgDoneScan: 'Análise concluída: {0} danificadas, {1} sem imagem.', msgCastRestored: 'Elenco restaurado em {0} de {1} títulos.',
+                    msgCancelled: 'Cancelado.', msgInterrupted: 'Interrompido pelo reinício do servidor.', msgError: 'Erro: {0}',
+                    msgScanStarted: 'Análise iniciada…', msgRepairStarted: 'Reparação iniciada…', msgCastStarted: 'Restauro do elenco iniciado…', msgStopping: 'A parar…', msgRepairingTitle: 'A reparar título…',
+                    alreadyRunning: 'O Image Repair já está em execução.', statusFailed: 'Não foi possível carregar o estado.'
+                }
             };
-            var stateText = { Idle: 'Idle', RestoringCast: 'Restoring cast…', Scanning: 'Scanning…', Repairing: 'Repairing…', Finished: 'Finished', Cancelled: 'Cancelled', Failed: 'Failed' };
+
+            function detectLang() {
+                var candidates = [document.documentElement.getAttribute('lang'), navigator.language].concat(navigator.languages || []);
+                for (var i = 0; i < candidates.length; i++) {
+                    var c = (candidates[i] || '').toLowerCase().split(/[-_]/)[0];
+                    if (I18N[c]) { return c; }
+                }
+                return 'en';
+            }
+
+            var lang = detectLang();
+            var locale = document.documentElement.getAttribute('lang') || navigator.language || 'en';
+
+            function t(key) {
+                var s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+                for (var i = 1; i < arguments.length; i++) { s = s.replace('{' + (i - 1) + '}', arguments[i]); }
+                return s;
+            }
+
             var timer = null;
             var lastRunning = false;
 
             function $(id) { return page.querySelector('#' + id); }
             function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
-            function n(v) { return (v || 0).toLocaleString(); }
-            function fmtTime(s) { return s ? new Date(s).toLocaleString() : ''; }
+            function n(v) { try { return (v || 0).toLocaleString(locale); } catch (e) { return String(v || 0); } }
+            function fmtTime(s) { if (!s) { return ''; } try { return new Date(s).toLocaleString(locale); } catch (e) { return new Date(s).toLocaleString(); } }
+
+            function applyStaticTexts() {
+                Array.prototype.forEach.call(page.querySelectorAll('[data-i18n]'), function (el) {
+                    el.textContent = t(el.getAttribute('data-i18n'));
+                });
+                Array.prototype.forEach.call(page.querySelectorAll('[data-i18n-label]'), function (input) {
+                    var text = t(input.getAttribute('data-i18n-label'));
+                    input.setAttribute('label', text);
+                    var lbl = input.id ? page.querySelector('label[for="' + input.id + '"]') : null;
+                    if (!lbl && input.parentNode) { lbl = input.parentNode.querySelector('.inputLabel'); }
+                    if (lbl) { lbl.textContent = text; }
+                });
+            }
+
+            function statusMessage(c, running) {
+                if (c.State === 'Finished') {
+                    return (c.CastRestoreMode ? t('msgCastRestored', n(c.CastRestored), n(c.CastRestoreTotal)) + ' ' : '') +
+                        (c.RepairMode ? t('msgDoneRepair', n(c.Fixed), n(c.RepairTotal)) : t('msgDoneScan', n(c.BrokenImages), n(c.NoImage)));
+                }
+                // Result is assigned via textContent, so no HTML escaping needed here.
+                var msg = c.MessageKey ? t(c.MessageKey, c.MessageArg || '') : (c.Message || '');
+                if (running && c.CurrentItem) { msg += ' — ' + c.CurrentItem; }
+                if (running) { msg += ' (' + (c.ProgressPercent || 0) + ' %)'; }
+                return msg;
+            }
 
             function render(s) {
                 var c = s.Current || {};
                 var running = c.State === 'Scanning' || c.State === 'Repairing' || c.State === 'RestoringCast';
 
                 var st = $('irState');
-                st.textContent = stateText[c.State] || c.State;
+                st.textContent = t('st' + (c.State || 'Idle'));
                 st.className = 'ir-state' + (running ? ' run' : c.State === 'Finished' ? ' ok' : (c.State === 'Failed' || c.State === 'Cancelled') ? ' bad' : '');
                 $('irBar').style.width = (c.ProgressPercent || 0) + '%';
-                $('irMessage').textContent = (c.Message || '') + (running && c.CurrentItem ? ' — ' + c.CurrentItem : '') + (running ? ' (' + (c.ProgressPercent || 0) + ' %)' : '');
-                $('irTime').textContent = running ? 'started ' + fmtTime(c.StartedUtc) : (c.FinishedUtc ? 'last run ' + fmtTime(c.FinishedUtc) : '');
+                $('irMessage').textContent = statusMessage(c, running);
+                $('irTime').textContent = running ? t('started', fmtTime(c.StartedUtc)) : (c.FinishedUtc ? t('lastRun', fmtTime(c.FinishedUtc)) : '');
 
                 $('vPeople').textContent = n(c.PeopleScanned) + (running && c.PeopleTotal && c.PeopleScanned < c.PeopleTotal ? ' / ' + n(c.PeopleTotal) : '');
                 $('vTitles').textContent = n(c.TitlesScanned) + (running && c.TitlesTotal && c.TitlesScanned < c.TitlesTotal ? ' / ' + n(c.TitlesTotal) : '');
@@ -153,32 +430,39 @@
                 $('vTitlesBroken').textContent = n(c.TitlesWithBrokenImages);
                 $('vNoCast').textContent = n(c.TitlesWithoutCast);
                 $('vCast').textContent = c.CastRestoreMode
-                    ? (c.State === 'RestoringCast' ? n(c.CastRestoreDone) + ' / ' + n(c.CastRestoreTotal) : n(c.CastRestored) + ' / ' + n(c.CastRestoreTotal))
+                    ? (c.State === 'RestoringCast' ? n(c.CastRestoreDone) : n(c.CastRestored)) + ' / ' + n(c.CastRestoreTotal)
                     : '–';
                 $('vRepair').textContent = c.RepairMode ? n(c.RepairDone) + ' / ' + n(c.RepairTotal) : '–';
                 $('vFixed').textContent = n(c.Fixed);
                 $('vAllFixed').textContent = n(s.AllTimeFixed);
 
                 $('irDetails').innerHTML =
-                    'Scope: ' + esc(c.Scope || '–') +
-                    (c.CastRestoreMode ? ' · Cast not available at provider: ' + n(c.CastNotFound) : '') +
-                    ' · File missing: ' + n(c.FileMissing) + ' · Broken file: ' + n(c.FileCorrupt) + ' · Never downloaded: ' + n(c.RemoteNotDownloaded) +
-                    ' · Titles with people without image: ' + n(c.TitlesWithMissingImages) +
-                    (c.RepairMode ? ' · Still without image: ' + n(c.StillBroken) + ' · Errors: ' + n(c.Errors) + (c.SkippedByRetryDelay ? ' · Skipped (retry later): ' + n(c.SkippedByRetryDelay) : '') : '') +
-                    ' · Runs all-time: ' + n(s.AllTimeRuns);
+                    esc(t('scope')) + ': ' + esc(c.Scope === 'Single title' ? t('scopeSingle') : c.Scope ? t('scopeWhole') : '–') +
+                    ' · ' + esc(t('dFileMissing')) + ': ' + n(c.FileMissing) +
+                    ' · ' + esc(t('dFileBroken')) + ': ' + n(c.FileCorrupt) +
+                    ' · ' + esc(t('dNeverDownloaded')) + ': ' + n(c.RemoteNotDownloaded) +
+                    ' · ' + esc(t('dTitlesMissingImg')) + ': ' + n(c.TitlesWithMissingImages) +
+                    (c.CastRestoreMode ? ' · ' + esc(t('dCastNotAvailable')) + ': ' + n(c.CastNotFound) : '') +
+                    (c.RepairMode
+                        ? ' · ' + esc(t('dStillWithout')) + ': ' + n(c.StillBroken) + ' · ' + esc(t('dErrors')) + ': ' + n(c.Errors) +
+                          (c.SkippedByRetryDelay ? ' · ' + esc(t('dSkipped')) + ': ' + n(c.SkippedByRetryDelay) : '')
+                        : '') +
+                    ' · ' + esc(t('dRuns')) + ': ' + n(s.AllTimeRuns);
 
                 ['irScan', 'irRepairAll', 'irRestoreCast', 'irRepairItem'].forEach(function (id) { $(id).disabled = running; });
                 $('irCancel').style.display = running ? '' : 'none';
 
                 var issues = s.OpenIssues || [];
-                $('irIssueCount').textContent = s.OpenIssuesTotal ? '(' + n(s.OpenIssuesTotal) + (s.OpenIssuesTotal > issues.length ? ', showing ' + issues.length : '') + ')' : '';
+                $('irIssueCount').textContent = s.OpenIssuesTotal
+                    ? '(' + n(s.OpenIssuesTotal) + (s.OpenIssuesTotal > issues.length ? ', ' + t('showing', n(issues.length)) : '') + ')'
+                    : '';
                 if (issues.length) {
                     $('irList').innerHTML = '<table style="width:100%;border-collapse:collapse;">' + issues.map(function (i) {
                         var color = i.Problem === 'NoImage' ? '#64b5f6' : '#e57373';
-                        return '<tr><td>' + esc(i.Name) + '</td><td style="color:' + color + '">' + esc(labels[i.Problem] || i.Problem) + '</td></tr>';
+                        return '<tr><td>' + esc(i.Name) + '</td><td style="color:' + color + '">' + esc(t('p' + i.Problem)) + '</td></tr>';
                     }).join('') + '</table>';
                 } else if (c.State === 'Finished') {
-                    $('irList').textContent = 'No open issues.';
+                    $('irList').textContent = t('noIssues');
                 }
 
                 if (running !== lastRunning) {
@@ -189,7 +473,7 @@
 
             function poll() {
                 return ApiClient.getJSON(ApiClient.getUrl('ImageRepair/Status')).then(render, function () {
-                    $('irMessage').textContent = 'Could not load status.';
+                    $('irMessage').textContent = t('statusFailed');
                 });
             }
 
@@ -198,24 +482,17 @@
                 timer = setInterval(poll, lastRunning ? 1500 : 10000);
             }
 
-            function post(url, okMsg) {
+            function post(url, okKey) {
                 return ApiClient.ajax({ type: 'POST', url: ApiClient.getUrl(url) }).then(function () {
-                    if (okMsg) { $('irMessage').textContent = okMsg; }
+                    if (okKey) { $('irMessage').textContent = t(okKey); }
                     setTimeout(poll, 400);
                 }, function () {
-                    Dashboard.alert('Image Repair is already running.');
-                });
-            }
-
-            function loadConfig() {
-                ApiClient.getPluginConfiguration(pluginId).then(function (c) {
-                    $('IncludePeopleWithoutImage').checked = c.IncludePeopleWithoutImage;
-                    fields.forEach(function (f) { $(f).value = c[f]; });
+                    Dashboard.alert(t('alreadyRunning'));
                 });
             }
 
             function copyText(text, btn) {
-                function done() { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1200); }
+                function done() { btn.textContent = t('copied'); setTimeout(function () { btn.textContent = t('copy'); }, 1200); }
                 if (navigator.clipboard && window.isSecureContext) {
                     navigator.clipboard.writeText(text).then(done);
                     return;
@@ -230,25 +507,36 @@
             function loadPaths() {
                 ApiClient.getJSON(ApiClient.getUrl('ImageRepair/Paths')).then(function (r) {
                     $('irEnv').textContent = r.Environment;
-                    $('irEnvHint').textContent = r.EnvironmentHint || '';
+                    $('irEnvHint').textContent = r.IsDocker ? t('dockerHint') : '';
                     $('irPaths').innerHTML = r.Paths.map(function (p, i) {
+                        var hint = p.Key === 'pathPeople' ? t('pathPeopleHint') : '';
                         return '<div class="ir-path' + (i === 0 ? ' main' : '') + '">' +
-                            '<span class="lbl">' + esc(p.Label) + '</span>' +
+                            '<span class="lbl">' + esc(p.Key ? t(p.Key) : p.Label) + '</span>' +
                             '<code>' + esc(p.Path) + '</code>' +
-                            (p.Exists ? '' : '<span class="miss">not found</span>') +
-                            '<button type="button" class="ir-copy" data-path="' + esc(p.Path) + '">Copy</button>' +
-                            (p.Hint ? '<span class="hint">' + esc(p.Hint) + '</span>' : '') +
+                            (p.Exists ? '' : '<span class="miss">' + esc(t('notFound')) + '</span>') +
+                            '<button type="button" class="ir-copy" data-path="' + esc(p.Path) + '">' + esc(t('copy')) + '</button>' +
+                            (hint ? '<span class="hint">' + esc(hint) + '</span>' : '') +
                             '</div>';
                     }).join('');
                     Array.prototype.forEach.call($('irPaths').querySelectorAll('.ir-copy'), function (b) {
                         b.addEventListener('click', function () { copyText(b.getAttribute('data-path'), b); });
                     });
                 }, function () {
-                    $('irPaths').textContent = 'Could not load storage locations.';
+                    $('irPaths').textContent = t('pathsFailed');
+                });
+            }
+
+            function loadConfig() {
+                ApiClient.getPluginConfiguration(pluginId).then(function (c) {
+                    $('IncludePeopleWithoutImage').checked = c.IncludePeopleWithoutImage;
+                    fields.forEach(function (f) { $(f).value = c[f]; });
                 });
             }
 
             page.addEventListener('pageshow', function () {
+                lang = detectLang();
+                locale = document.documentElement.getAttribute('lang') || navigator.language || 'en';
+                applyStaticTexts();
                 loadConfig();
                 loadPaths();
                 poll();
@@ -258,18 +546,20 @@
                 if (timer) { clearInterval(timer); timer = null; }
             });
 
-            $('irScan').addEventListener('click', function () { post('ImageRepair/Scan', 'Scan started…'); });
-            $('irRepairAll').addEventListener('click', function () { post('ImageRepair/RepairAll', 'Repair started…'); });
+            applyStaticTexts();
+
+            $('irScan').addEventListener('click', function () { post('ImageRepair/Scan', 'msgScanStarted'); });
+            $('irRepairAll').addEventListener('click', function () { post('ImageRepair/RepairAll', 'msgRepairStarted'); });
             $('irRestoreCast').addEventListener('click', function () {
-                if (confirm('Re-download the cast for all movies and series that have none, then repair all cast images?\n\nExisting metadata and posters are kept. This can take a while for large libraries.')) {
-                    post('ImageRepair/RestoreCast', 'Cast restore started…');
+                if (confirm(t('confirmRestore'))) {
+                    post('ImageRepair/RestoreCast', 'msgCastStarted');
                 }
             });
-            $('irCancel').addEventListener('click', function () { post('ImageRepair/Cancel', 'Stopping…'); });
+            $('irCancel').addEventListener('click', function () { post('ImageRepair/Cancel', 'msgStopping'); });
             $('irRepairItem').addEventListener('click', function () {
                 var m = $('irItemId').value.match(/[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}/);
-                if (!m) { Dashboard.alert('Please enter a valid item ID.'); return; }
-                post('ImageRepair/Item/' + m[0].replace(/-/g, ''), 'Repairing title…');
+                if (!m) { Dashboard.alert(t('invalidId')); return; }
+                post('ImageRepair/Item/' + m[0].replace(/-/g, ''), 'msgRepairingTitle');
             });
 
             $('ImageRepairConfigForm').addEventListener('submit', function (e) {

@@ -43,7 +43,7 @@ public sealed class PersonImageService
             if (_stats.LastRun.IsRunning)
             {
                 _stats.LastRun.State = RunState.Cancelled;
-                _stats.LastRun.Message = "Interrupted by server restart.";
+                _stats.LastRun.Message = "Interrupted by server restart."; _stats.LastRun.MessageKey = "msgInterrupted";
             }
 
             _status = _stats.LastRun;
@@ -128,7 +128,7 @@ public sealed class PersonImageService
             CastRestoreMode = restoreCast,
             StartedUtc = DateTime.UtcNow,
             Scope = itemId.HasValue ? "Single title" : "Whole library",
-            Message = "Loading people..."
+            Message = "Loading people...", MessageKey = "msgLoading"
         };
         lock (_sync)
         {
@@ -147,7 +147,7 @@ public sealed class PersonImageService
             var restoreShare = restoreCast ? 50.0 : 0.0;
             if (restoreCast)
             {
-                status.Message = "Restoring missing cast...";
+                status.Message = "Restoring missing cast..."; status.MessageKey = "msgRestoringCast";
                 await RestoreCastCoreAsync(itemId, status, p => Report(p * restoreShare / 100.0), ct).ConfigureAwait(false);
                 status.State = RunState.Scanning;
             }
@@ -171,6 +171,7 @@ public sealed class PersonImageService
 
             status.State = RunState.Finished;
             status.CurrentItem = null;
+            status.MessageKey = "msgFinished";
             status.Message = (restoreCast ? $"Cast restored for {status.CastRestored} of {status.CastRestoreTotal} titles. " : string.Empty)
                 + (repair
                     ? $"Done: {status.Fixed} of {status.RepairTotal} images repaired."
@@ -180,13 +181,13 @@ public sealed class PersonImageService
         catch (OperationCanceledException)
         {
             status.State = RunState.Cancelled;
-            status.Message = "Cancelled.";
+            status.Message = "Cancelled."; status.MessageKey = "msgCancelled";
             throw;
         }
         catch (Exception ex)
         {
             status.State = RunState.Failed;
-            status.Message = "Error: " + ex.Message;
+            status.Message = "Error: " + ex.Message; status.MessageKey = "msgError"; status.MessageArg = ex.Message;
             _logger.LogError(ex, "Image Repair run failed");
             throw;
         }
@@ -254,7 +255,7 @@ public sealed class PersonImageService
         }
 
         status.PeopleTotal = people.Count;
-        status.Message = "Checking images...";
+        status.Message = "Checking images..."; status.MessageKey = "msgCheckingImages";
 
         // 3) Check every person image once (0-60 %).
         var problemByName = new Dictionary<string, PersonImageProblem?>(StringComparer.OrdinalIgnoreCase);
@@ -289,7 +290,7 @@ public sealed class PersonImageService
         }
 
         // 4) Which titles are affected (60-100 %).
-        status.Message = "Checking titles...";
+        status.Message = "Checking titles..."; status.MessageKey = "msgCheckingTitles";
         for (var i = 0; i < titles.Count; i++)
         {
             ct.ThrowIfCancellationRequested();
@@ -369,7 +370,7 @@ public sealed class PersonImageService
             }).ToList();
         }
 
-        status.Message = "Looking for titles without cast...";
+        status.Message = "Looking for titles without cast..."; status.MessageKey = "msgFindingNoCast";
         var withoutCast = new List<BaseItem>();
         foreach (var t in titles)
         {
@@ -381,7 +382,7 @@ public sealed class PersonImageService
         }
 
         status.CastRestoreTotal = withoutCast.Count;
-        status.Message = "Restoring missing cast from metadata providers...";
+        status.Message = "Restoring missing cast from metadata providers..."; status.MessageKey = "msgRestoringCast";
         _logger.LogInformation("Image Repair: {Count} of {Total} titles have no cast, refreshing metadata", withoutCast.Count, titles.Count);
 
         for (var i = 0; i < withoutCast.Count; i++)
@@ -470,7 +471,7 @@ public sealed class PersonImageService
         }
 
         status.RepairTotal = candidates.Count;
-        status.Message = "Downloading images...";
+        status.Message = "Downloading images..."; status.MessageKey = "msgDownloading";
         var fixedIds = new HashSet<Guid>();
 
         for (var n = 0; n < candidates.Count; n++)
