@@ -117,6 +117,12 @@ public sealed class RunStatus
     public int Errors { get; set; }
 
     public int SkippedByRetryDelay { get; set; }
+
+    /// <summary>Max. people per run that applied to this run (0 = unlimited).</summary>
+    public int RepairLimit { get; set; }
+
+    /// <summary>People that were not repaired because of the per-run limit; they follow in the next run.</summary>
+    public int RepairRemaining { get; set; }
 }
 
 public sealed class StatusResponse

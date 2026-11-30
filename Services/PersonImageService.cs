@@ -474,8 +474,11 @@ public sealed class PersonImageService
             candidates.Add(i);
         }
 
+        status.RepairLimit = singleItem ? 0 : Math.Max(0, config.MaxPeoplePerRun);
         if (config.MaxPeoplePerRun > 0 && !singleItem && candidates.Count > config.MaxPeoplePerRun)
         {
+            // The rest is handled by the next run - the settings page tells the user so.
+            status.RepairRemaining = candidates.Count - config.MaxPeoplePerRun;
             candidates = candidates.Take(config.MaxPeoplePerRun).ToList();
         }
 
