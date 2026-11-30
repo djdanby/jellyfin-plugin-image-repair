@@ -39,6 +39,9 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
             new PluginPageInfo
             {
                 Name = PluginName,
+                DisplayName = PluginName,
+                EnableInMainMenu = true, // own entry in the dashboard sidebar (under "Plugins")
+                MenuIcon = "healing",
                 EmbeddedResourcePath = GetType().Namespace + ".Configuration.configPage.html"
             }
         ];

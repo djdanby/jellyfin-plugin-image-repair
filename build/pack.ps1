@@ -1,9 +1,9 @@
 # Builds the plugin and creates dist\Image Repair_<version>\ + a zip, ready to copy into Jellyfin's plugins folder.
 param(
-    [string]$Version = '1.9.1.0',
+    [string]$Version = '1.9.2.0',
     [string]$TargetAbi = '12.4.0.0',
     # What is new in this version (shown in Jellyfin's plugin catalog).
-    [string]$VersionChangelog = 'Fix: older installed versions of the plugin are removed automatically at startup, so the catalog no longer jumps between versions when installing.'
+    [string]$VersionChangelog = 'Image Repair now has its own entry in the dashboard sidebar menu (under Plugins), no need to open the plugin list first.'
 )
 
 $ErrorActionPreference = 'Stop'
