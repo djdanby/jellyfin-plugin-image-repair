@@ -2,8 +2,8 @@
     {
         "guid":  "6f1d2c7a-3b8e-4f5a-9c21-7e4b0d9a1f63",
         "name":  "Image Repair",
-        "description":  "Image Repair scans all actors and crew members for missing or broken images - the grey tiles in \"Cast \u0026 Crew\" - and re-downloads them from your metadata providers. It can also restore the cast of movies and series that lost it. Live status page, nightly scheduled task, single-title repair with search. Available in English, German, French, Spanish, Italian, Dutch, Polish and Portuguese.",
-        "overview":  "Finds and repairs missing or broken cast \u0026 crew images.",
+        "description":  "[WORK IN PROGRESS - still in testing, please back up your data folder first] Image Repair scans all actors and crew members for missing or broken images - the grey tiles in \"Cast \u0026 Crew\" - and re-downloads them from your metadata providers. It can also restore the cast of movies and series that lost it. Live status page, nightly scheduled task, single-title repair with search. Available in English, German, French, Spanish, Italian, Dutch, Polish and Portuguese.",
+        "overview":  "[Work in progress] Finds and repairs missing or broken cast \u0026 crew images.",
         "owner":  "RostigerSpieler",
         "category":  "Metadata",
         "imageUrl":  "https://raw.githubusercontent.com/djdanby/jellyfin-plugin-image-repair/main/logo.png",
