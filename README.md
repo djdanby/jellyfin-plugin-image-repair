@@ -2,6 +2,10 @@
 
 # Image Repair – Jellyfin plugin
 
+[![Jellyfin 12.4](https://img.shields.io/badge/Jellyfin-12.4-00a4dc?style=for-the-badge&logo=jellyfin&logoColor=white)](#install)
+[![Total downloads](https://img.shields.io/github/downloads/djdanby/jellyfin-plugin-image-repair/total?style=for-the-badge&logo=github&label=Total%20downloads)](https://github.com/djdanby/jellyfin-plugin-image-repair/releases)
+[![GitHub stars](https://img.shields.io/github/stars/djdanby/jellyfin-plugin-image-repair?style=for-the-badge&logo=github&label=Stars&color=f5c518)](https://github.com/djdanby/jellyfin-plugin-image-repair/stargazers)
+
 **Author:** RostigerSpieler · **Jellyfin:** 12.4 (.NET 10)
 
 > [!CAUTION]
