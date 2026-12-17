@@ -8,13 +8,6 @@
 
 **Author:** RostigerSpieler · **Jellyfin:** 12.4 (.NET 10)
 
-> [!CAUTION]
-> **🚧 Work in progress – this plugin is still in testing.**
-> It works, but it has only been tested on a few servers so far. Please **create a backup first** (button *Create backup now* on the plugin page, or back up your Jellyfin `data` folder) and report problems via *Issues*.
->
-> **🚧 In Entwicklung – dieses Plugin befindet sich noch in der Testphase.**
-> Es funktioniert, wurde bisher aber nur auf wenigen Servern getestet. Bitte vor der ersten Reparatur **ein Backup erstellen** (Knopf *Backup jetzt erstellen* auf der Plugin-Seite oder den Jellyfin-Ordner `data` sichern) und Probleme über *Issues* melden.
-
 Image Repair scans all actors and crew members for missing or broken images – the grey tiles in "Cast & Crew" – and re-downloads them from your metadata providers. It can also restore the cast of movies and series that lost it.
 
 **Before** – grey tiles, the actor images are missing:
